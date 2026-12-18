@@ -122,8 +122,8 @@
       "title_en": "RoBoLeague Robot Soccer League (Booster T1)",
       "date": "2026.01 – 2026.05",
       "internal_url": "../projects/roboleague/index.html",
-      "internal_label_zh": "查看决策流程图、ROS 2 双主机架构与比赛现场照",
-      "internal_label_en": "View Decision Flowchart, ROS 2 Dual-PC Diagram & Photos",
+      "internal_label_zh": "查看 ROS 2 双主机架构与比赛现场记录",
+      "internal_label_en": "View ROS 2 Dual-PC Diagram & Match Videos",
       "photo_folder": "projects/roboleague",
       "gallery": [],
       "role_zh": "参赛队员",
@@ -205,20 +205,26 @@
     {
       "name_zh": "港澳及华侨学生奖学金（财政部、教育部设立）",
       "name_en": "Hong Kong, Macao and Overseas Chinese Student Scholarship (MoF & MoE)",
-      "level_zh": "本科生三等奖",
-      "level_en": "Third-Class Undergraduate Scholarship",
+      "scope_zh": "国家级",
+      "scope_en": "National",
+      "level_zh": "三等奖",
+      "level_en": "Third-Class Scholarship",
       "date": "2024"
     },
     {
       "name_zh": "第二十届 CIMC“西门子杯”中国智能制造挑战赛",
       "name_en": "20th CIMC 'Siemens Cup' China Intelligent Manufacturing Challenge",
-      "level_zh": "华北一赛区一等奖",
+      "scope_zh": "省级",
+      "scope_en": "Provincial / Regional",
+      "level_zh": "一等奖（华北一赛区）",
       "level_en": "First Prize (North China Division I)",
       "date": "2026"
     },
     {
       "name_zh": "中国大学生计算机设计大赛北京市级赛",
       "name_en": "Chinese Collegiate Computing Competition (Beijing Provincial)",
+      "scope_zh": "省级",
+      "scope_en": "Provincial",
       "level_zh": "二等奖",
       "level_en": "Second Prize",
       "date": "2025"
@@ -226,20 +232,26 @@
     {
       "name_zh": "第十五届全国大学生数学竞赛",
       "name_en": "15th National College Mathematics Competition of China",
-      "level_zh": "非数学 A 类三等奖",
+      "scope_zh": "省级",
+      "scope_en": "Provincial",
+      "level_zh": "三等奖（非数学 A 类）",
       "level_en": "Third Prize (Non-Math Category A)",
       "date": "2023.12"
     },
     {
       "name_zh": "北京市第三十四届大学生数学竞赛",
       "name_en": "34th Beijing Municipal College Mathematics Competition",
-      "level_zh": "非数学专业甲组三等奖",
+      "scope_zh": "市级",
+      "scope_en": "Municipal",
+      "level_zh": "三等奖（非数学专业甲组）",
       "level_en": "Third Prize (Non-Math Division A)",
       "date": "2023.12"
     },
     {
       "name_zh": "2024 年北京市大学生音乐节",
       "name_en": "2024 Beijing Collegiate Music Festival",
+      "scope_zh": "市级",
+      "scope_en": "Municipal",
       "level_zh": "金奖",
       "level_en": "Gold Award",
       "date": "2025.05"
@@ -247,6 +259,8 @@
     {
       "name_zh": "2025 年首都大学生心理健康季 AI 心鸣音乐会",
       "name_en": "2025 Beijing Collegiate AI Resonance Concert",
+      "scope_zh": "市级",
+      "scope_en": "Municipal",
       "level_zh": "最终演出作品入选",
       "level_en": "Selected Final Performance Work",
       "date": "2025"

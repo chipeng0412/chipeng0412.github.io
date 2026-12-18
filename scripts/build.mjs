@@ -1043,8 +1043,7 @@ export function buildSite() {
     ...publishedEssays.map(
       (d) =>
         `<a class="cv-essay-chip" href="../disciplines/${d.slug}/index.html">✍️ ${d.meta.title_zh} <span class="no-print">→</span></a>`
-    ),
-    `<a class="cv-essay-chip" href="../courses/reinforcement-learning-notes/index.html">📐 强化学习压缩映射不动点与现控平衡点推导 <span class="no-print">→</span></a>`
+    )
   ].join('');
 
   const completedNoteChipsEn = [
@@ -1052,15 +1051,14 @@ export function buildSite() {
     ...publishedEssays.map(
       (d) =>
         `<a class="cv-essay-chip" href="../disciplines/${d.slug}/index.html">✍️ ${d.meta.title_en} <span class="no-print">→</span></a>`
-    ),
-    `<a class="cv-essay-chip" href="../courses/reinforcement-learning-notes/index.html">📐 RL Contraction Fixed Points vs. Control Equilibria <span class="no-print">→</span></a>`
+    )
   ].join('');
 
   const honorsRowsZh = profile.honors
-    .map((h) => `<tr><td><strong>${h.name_zh}</strong></td><td>${h.level_zh}</td><td>${h.date}</td></tr>`)
+    .map((h) => `<tr><td><strong>${h.name_zh}</strong></td><td>${h.scope_zh || ''}</td><td>${h.level_zh}</td><td>${h.date}</td></tr>`)
     .join('');
   const honorsRowsEn = profile.honors
-    .map((h) => `<tr><td><strong>${h.name_en}</strong></td><td>${h.level_en}</td><td>${h.date}</td></tr>`)
+    .map((h) => `<tr><td><strong>${h.name_en}</strong></td><td>${h.scope_en || ''}</td><td>${h.level_en}</td><td>${h.date}</td></tr>`)
     .join('');
 
   const cvHtml = `<main class="container">
@@ -1120,7 +1118,7 @@ export function buildSite() {
       <div class="prose" data-lang="zh">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>奖项与竞赛名称</th><th>获奖等级</th><th>时间</th></tr></thead>
+            <thead><tr><th>奖项与竞赛名称</th><th>级别</th><th>获奖等级</th><th>时间</th></tr></thead>
             <tbody>${honorsRowsZh}</tbody>
           </table>
         </div>
@@ -1128,7 +1126,7 @@ export function buildSite() {
       <div class="prose" data-lang="en">
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Competition / Scholarship / Honor</th><th>Award</th><th>Date</th></tr></thead>
+            <thead><tr><th>Competition / Scholarship / Honor</th><th>Level</th><th>Award</th><th>Date</th></tr></thead>
             <tbody>${honorsRowsEn}</tbody>
           </table>
         </div>

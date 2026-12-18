@@ -13,8 +13,6 @@ photo_folder: projects/roboleague
 has_video: true
 ---
 <!-- lang:zh -->
-![足球机器人行为决策核心闭环：找球 → 带球逼近球门 → 射门](../../images/roboleague/soccer-decision-flowchart.svg)
-
 ## 1. 机器人的大脑与小脑
 
 在这项 3v3 人形机器人足球联赛里，我们使用的 Booster T1 内部其实是两台电脑协同工作：
@@ -45,8 +43,6 @@ has_video: true
 回头看这段经历，也很感谢加速进化这家公司给了我们这样一个宝贵的机会去接触真实的双足人形机器人。半年高强度的调试和赛场碰撞里，我们其实弄坏了不少机器人部件，但现场一直有工程师驻守，技术人员也随时耐心地解答我们的问题、帮我们一起排查修复，让我真正迈出了从课堂仿真走向真实机器人系统的第一步。
 
 <!-- lang:en -->
-![Core Soccer Robot Decision Loop: Find the Ball → Bring the Ball Near the Goal → Kick!](../../images/roboleague/soccer-decision-flowchart.svg)
-
 ## 1. Brain PC & Locomotion PC
 
 In the RoBoLeague 3v3 humanoid soccer league, our Booster T1 robot runs on two onboard computers working together:
