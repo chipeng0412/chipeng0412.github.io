@@ -1,0 +1,254 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 580" width="1180" height="580.0">
+<defs>
+  <marker id="axisArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#343a40"/>
+  </marker>
+  <marker id="greenPtr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2b8a3e"/>
+  </marker>
+  <pattern id="oodHatch" width="14" height="14" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#ffc9c9" stroke-width="1.6" stroke-opacity="0.45"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1180" height="580" rx="20" fill="#fcfaf5"/>
+<rect x="10" y="10" width="1160" height="560" rx="18" fill="#ffffff" stroke="#e5dfd1" stroke-width="2"/>
+<text x="590.0" y="44" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="20px" font-weight="700" fill="#1e2321" text-anchor="middle">足球机器人运动控制 (s, a) 空间：未训练碰撞时的泛化幸存 vs. 失稳摔倒 (OOD)</text>
+<text x="214.0" y="82" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="15px" font-weight="700" fill="#1e2321" text-anchor="middle">① 理想情况：所有 (s, a) 都探索过</text>
+<text x="214.0" y="100" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11.5px" fill="#767f7a" text-anchor="middle">Full Exploration of Real-World (s, a)</text>
+<rect x="64" y="110" width="300" height="306" rx="10" fill="#e7f5ff" fill-opacity="0.72" stroke="#1971c2" stroke-width="2"/>
+<circle cx="77.2" cy="128.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="81.1" cy="164.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="77.0" cy="191.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="82.0" cy="228.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="83.8" cy="261.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="83.3" cy="296.7" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="83.5" cy="328.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="78.4" cy="361.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="77.1" cy="396.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="110.0" cy="131.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="112.4" cy="163.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="107.6" cy="191.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="115.3" cy="231.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="113.6" cy="265.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="110.6" cy="289.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="108.9" cy="327.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="108.4" cy="360.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="114.3" cy="395.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="140.8" cy="123.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="142.1" cy="159.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="139.2" cy="193.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="140.9" cy="227.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="136.2" cy="260.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="142.5" cy="295.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="139.9" cy="331.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="137.6" cy="359.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="144.3" cy="393.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="169.7" cy="123.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="166.7" cy="157.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="165.0" cy="196.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="173.4" cy="223.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="170.7" cy="260.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="169.3" cy="291.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="173.4" cy="328.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="169.1" cy="360.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="173.8" cy="398.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="199.5" cy="128.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="200.7" cy="159.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="202.0" cy="194.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="198.8" cy="231.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="198.3" cy="258.7" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="196.7" cy="289.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="200.6" cy="328.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="198.6" cy="360.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="198.9" cy="397.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="226.1" cy="127.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="228.6" cy="164.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="231.6" cy="195.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="232.6" cy="230.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="226.7" cy="265.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="224.5" cy="295.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="231.4" cy="327.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="228.0" cy="365.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="233.2" cy="397.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="257.8" cy="123.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="255.7" cy="161.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="254.0" cy="196.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="257.1" cy="227.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="253.1" cy="255.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="258.8" cy="298.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="253.8" cy="330.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="255.5" cy="361.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="260.5" cy="398.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="289.2" cy="129.4" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="284.0" cy="159.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="288.3" cy="197.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="292.0" cy="227.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="289.7" cy="257.1" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="284.7" cy="294.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="292.1" cy="331.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="287.5" cy="356.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="289.2" cy="398.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="319.8" cy="132.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="315.1" cy="160.3" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="320.1" cy="194.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="314.0" cy="222.7" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="313.1" cy="264.7" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="312.5" cy="292.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="315.5" cy="329.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="312.3" cy="360.5" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="315.3" cy="391.6" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="344.8" cy="124.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="351.0" cy="161.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="349.5" cy="190.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="346.7" cy="226.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="344.9" cy="261.8" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="348.3" cy="289.7" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="345.5" cy="324.2" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="350.7" cy="355.9" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<circle cx="346.9" cy="397.0" r="2.5" fill="#339af0" fill-opacity="0.5"/>
+<line x1="216" y1="118" x2="216" y2="416" stroke="#74c0fc" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="140.0" y="132" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11px" font-weight="600" fill="#1864ab" text-anchor="middle">正常行走</text>
+<text x="290.0" y="132" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11px" font-weight="600" fill="#1864ab" text-anchor="middle">碰撞区 (也已探索)</text>
+<path d="M 76.0 309.0 L 82.9 307.0 L 89.8 305.0 L 96.7 303.0 L 103.6 301.1 L 110.5 299.1 L 117.4 297.2 L 124.3 295.3 L 131.2 293.4 L 138.1 291.6 L 145.0 289.8 L 151.9 288.1 L 158.8 286.4 L 165.7 284.8 L 172.6 283.2 L 179.5 281.7 L 186.4 280.3 L 193.3 278.9 L 200.2 277.7 L 207.1 276.5 L 214.0 274.7 L 220.9 272.3 L 227.8 269.6 L 234.7 266.7 L 241.6 263.7 L 248.5 260.6 L 255.4 257.4 L 262.3 254.1 L 269.2 250.8 L 276.1 247.5 L 283.0 244.1 L 289.9 240.7 L 296.8 237.3 L 303.7 233.9 L 310.6 230.5 L 317.5 227.0 L 324.4 223.6 L 331.3 220.2 L 338.2 216.8 L 345.1 213.4 L 352.0 210.0 L 352.0 252.0 L 345.1 255.4 L 338.2 258.8 L 331.3 262.2 L 324.4 265.6 L 317.5 269.0 L 310.6 272.5 L 303.7 275.9 L 296.8 279.3 L 289.9 282.7 L 283.0 286.1 L 276.1 289.5 L 269.2 292.8 L 262.3 296.1 L 255.4 299.4 L 248.5 302.6 L 241.6 305.7 L 234.7 308.7 L 227.8 311.6 L 220.9 314.3 L 214.0 316.7 L 207.1 318.5 L 200.2 319.7 L 193.3 320.9 L 186.4 322.3 L 179.5 323.7 L 172.6 325.2 L 165.7 326.8 L 158.8 328.4 L 151.9 330.1 L 145.0 331.8 L 138.1 333.6 L 131.2 335.4 L 124.3 337.3 L 117.4 339.2 L 110.5 341.1 L 103.6 343.1 L 96.7 345.0 L 89.8 347.0 L 82.9 349.0 L 76.0 351.0 Z" fill="#b2f2bb" fill-opacity="0.58" stroke="#2f9e44" stroke-width="1.6" stroke-dasharray="5 3"/>
+<path d="M 76.0 330.0 L 82.9 329.4 L 89.8 328.5 L 96.7 327.3 L 103.6 325.6 L 110.5 323.3 L 117.4 320.5 L 124.3 317.5 L 131.2 314.2 L 138.1 311.1 L 145.0 308.2 L 151.9 305.8 L 158.8 303.9 L 165.7 302.7 L 172.6 302.0 L 179.5 301.8 L 186.4 301.7 L 193.3 301.7 L 200.2 301.4 L 207.1 300.9 L 214.0 299.1 L 220.9 296.3 L 227.8 292.6 L 234.7 288.5 L 241.6 284.1 L 248.5 279.7 L 255.4 275.5 L 262.3 271.7 L 269.2 268.4 L 276.1 265.6 L 283.0 263.2 L 289.9 261.1 L 296.8 259.1 L 303.7 256.9 L 310.6 254.5 L 317.5 251.5 L 324.4 248.0 L 331.3 244.0 L 338.2 239.5 L 345.1 234.8 L 352.0 230.0" fill="none" stroke="#e8590c" stroke-width="3.2" stroke-linecap="round"/>
+<rect x="116" y="372" width="196" height="28" rx="8" fill="#ffffff" fill-opacity="0.92" stroke="#2f9e44" stroke-width="1.5"/>
+<text x="214" y="391" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11.8px" font-weight="700" fill="#2b8a3e" text-anchor="middle">✓ 全程落在“足够好”绿带内</text>
+<line x1="64" y1="416" x2="374" y2="416" stroke="#343a40" stroke-width="2.2" marker-end="url(#axisArrow)"/>
+<line x1="64" y1="416" x2="64" y2="100" stroke="#343a40" stroke-width="2.2" marker-end="url(#axisArrow)"/>
+<text x="214.0" y="442" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.5px" font-weight="600" fill="#343a40" text-anchor="middle">状态 State s</text>
+<text x="28" y="263.0" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.5px" font-weight="600" fill="#343a40" text-anchor="middle" transform="rotate(-90 28 263.0)">动作 Action a</text>
+<text x="784.0" y="82" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="15px" font-weight="700" fill="#1e2321" text-anchor="middle">② 实际训练未加碰撞：走出训练区后的两种 OOD 结果（泛化仍足够好 vs. 动作失效）</text>
+<text x="784.0" y="100" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11.5px" fill="#767f7a" text-anchor="middle">Unseen States Split into: Good-Enough Generalized Actions (Mild Bump) vs. Failed Actions (Hard Collision)</text>
+<rect x="434" y="110" width="700" height="306" rx="10" fill="#ffffff" stroke="#495057" stroke-width="2.2"/>
+<rect x="694" y="111" width="212" height="304" fill="#f3fcf6" fill-opacity="0.75"/>
+<rect x="906" y="111" width="227" height="304" rx="8" fill="#fff5f5" fill-opacity="0.72"/>
+<rect x="906" y="111" width="227" height="304" rx="8" fill="url(#oodHatch)"/>
+<path d="M 448.0 307.0 L 457.6 306.1 L 467.2 305.2 L 476.8 304.2 L 486.4 303.3 L 496.0 302.4 L 505.6 301.5 L 515.2 300.6 L 524.8 299.7 L 534.4 298.8 L 544.0 297.9 L 553.6 297.0 L 563.2 296.1 L 572.8 295.3 L 582.4 294.4 L 592.0 293.5 L 601.6 292.7 L 611.2 291.9 L 620.8 291.0 L 630.4 290.2 L 640.0 289.4 L 649.6 288.7 L 659.2 287.9 L 668.8 287.1 L 678.4 286.4 L 688.0 285.7 L 697.6 284.6 L 707.2 283.2 L 716.8 281.6 L 726.4 279.9 L 736.0 278.2 L 745.6 276.4 L 755.2 274.5 L 764.8 272.6 L 774.4 270.7 L 784.0 268.7 L 793.6 266.6 L 803.2 264.6 L 812.8 262.5 L 822.4 260.4 L 832.0 258.3 L 841.6 256.2 L 851.2 254.0 L 860.8 251.8 L 870.4 249.7 L 880.0 247.5 L 889.6 245.3 L 899.2 243.1 L 908.8 240.8 L 918.4 238.6 L 928.0 236.4 L 937.6 234.2 L 947.2 231.9 L 956.8 229.7 L 966.4 227.4 L 976.0 225.2 L 985.6 223.0 L 995.2 220.7 L 1004.8 218.5 L 1014.4 216.2 L 1024.0 214.0 L 1033.6 211.8 L 1043.2 209.5 L 1052.8 207.3 L 1062.4 205.1 L 1072.0 202.8 L 1081.6 200.6 L 1091.2 198.4 L 1100.8 196.2 L 1110.4 194.0 L 1120.0 191.8 L 1120.0 245.8 L 1110.4 248.0 L 1100.8 250.2 L 1091.2 252.4 L 1081.6 254.6 L 1072.0 256.8 L 1062.4 259.1 L 1052.8 261.3 L 1043.2 263.5 L 1033.6 265.8 L 1024.0 268.0 L 1014.4 270.2 L 1004.8 272.5 L 995.2 274.7 L 985.6 277.0 L 976.0 279.2 L 966.4 281.4 L 956.8 283.7 L 947.2 285.9 L 937.6 288.2 L 928.0 290.4 L 918.4 292.6 L 908.8 294.8 L 899.2 297.1 L 889.6 299.3 L 880.0 301.5 L 870.4 303.7 L 860.8 305.8 L 851.2 308.0 L 841.6 310.2 L 832.0 312.3 L 822.4 314.4 L 812.8 316.5 L 803.2 318.6 L 793.6 320.6 L 784.0 322.7 L 774.4 324.7 L 764.8 326.6 L 755.2 328.5 L 745.6 330.4 L 736.0 332.2 L 726.4 333.9 L 716.8 335.6 L 707.2 337.2 L 697.6 338.6 L 688.0 339.7 L 678.4 340.4 L 668.8 341.1 L 659.2 341.9 L 649.6 342.7 L 640.0 343.4 L 630.4 344.2 L 620.8 345.0 L 611.2 345.9 L 601.6 346.7 L 592.0 347.5 L 582.4 348.4 L 572.8 349.3 L 563.2 350.1 L 553.6 351.0 L 544.0 351.9 L 534.4 352.8 L 524.8 353.7 L 515.2 354.6 L 505.6 355.5 L 496.0 356.4 L 486.4 357.3 L 476.8 358.2 L 467.2 359.2 L 457.6 360.1 L 448.0 361.0 Z" fill="#d3f9d8" fill-opacity="0.62" stroke="#2f9e44" stroke-width="1.8"/>
+<path d="M 697.6 284.6 L 707.2 283.2 L 716.8 281.6 L 726.4 279.9 L 736.0 278.2 L 745.6 276.4 L 755.2 274.5 L 764.8 272.6 L 774.4 270.7 L 784.0 268.7 L 793.6 266.6 L 803.2 264.6 L 812.8 262.5 L 822.4 260.4 L 832.0 258.3 L 841.6 256.2 L 851.2 254.0 L 860.8 251.8 L 870.4 249.7 L 880.0 247.5 L 889.6 245.3 L 899.2 243.1 L 908.8 240.8 L 918.4 238.6 L 928.0 236.4 L 937.6 234.2 L 947.2 231.9 L 956.8 229.7 L 966.4 227.4 L 976.0 225.2 L 985.6 223.0 L 995.2 220.7 L 1004.8 218.5 L 1014.4 216.2 L 1024.0 214.0 L 1033.6 211.8 L 1043.2 209.5 L 1052.8 207.3 L 1062.4 205.1 L 1072.0 202.8 L 1081.6 200.6 L 1091.2 198.4 L 1100.8 196.2 L 1110.4 194.0 L 1120.0 191.8 L 1120.0 245.8 L 1110.4 248.0 L 1100.8 250.2 L 1091.2 252.4 L 1081.6 254.6 L 1072.0 256.8 L 1062.4 259.1 L 1052.8 261.3 L 1043.2 263.5 L 1033.6 265.8 L 1024.0 268.0 L 1014.4 270.2 L 1004.8 272.5 L 995.2 274.7 L 985.6 277.0 L 976.0 279.2 L 966.4 281.4 L 956.8 283.7 L 947.2 285.9 L 937.6 288.2 L 928.0 290.4 L 918.4 292.6 L 908.8 294.8 L 899.2 297.1 L 889.6 299.3 L 880.0 301.5 L 870.4 303.7 L 860.8 305.8 L 851.2 308.0 L 841.6 310.2 L 832.0 312.3 L 822.4 314.4 L 812.8 316.5 L 803.2 318.6 L 793.6 320.6 L 784.0 322.7 L 774.4 324.7 L 764.8 326.6 L 755.2 328.5 L 745.6 330.4 L 736.0 332.2 L 726.4 333.9 L 716.8 335.6 L 707.2 337.2 L 697.6 338.6 Z" fill="#8ce99a" fill-opacity="0.48" stroke="#2b8a3e" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M 452 322 C 448 254, 498 222, 576 226 C 646 230, 682 248, 688 298 C 690 352, 642 378, 568 380 C 496 382, 456 362, 452 322 Z" fill="#d0ebff" fill-opacity="0.72" stroke="#1971c2" stroke-width="2.2" stroke-dasharray="7 4"/>
+<circle cx="558.5" cy="350.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="501.1" cy="350.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="651.4" cy="276.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="575.5" cy="351.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="572.7" cy="369.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="545.0" cy="317.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="550.3" cy="280.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="526.5" cy="310.3" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="517.4" cy="327.1" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="630.1" cy="308.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="562.0" cy="305.1" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="565.1" cy="283.4" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="633.7" cy="347.8" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="637.9" cy="352.8" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="651.5" cy="330.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="548.9" cy="353.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="645.2" cy="333.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="669.5" cy="298.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="494.2" cy="336.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="584.8" cy="325.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="581.2" cy="328.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="506.7" cy="307.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="518.4" cy="333.1" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="482.1" cy="306.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="668.2" cy="280.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="609.2" cy="346.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="617.5" cy="285.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="597.4" cy="320.8" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="520.3" cy="362.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="523.4" cy="307.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="516.9" cy="282.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="549.7" cy="365.8" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="629.3" cy="308.4" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="465.0" cy="293.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="609.5" cy="327.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="664.1" cy="298.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="630.0" cy="328.4" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="602.7" cy="331.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="661.6" cy="295.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="507.0" cy="324.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="609.6" cy="356.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="608.5" cy="363.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="537.7" cy="350.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="555.2" cy="274.3" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="611.6" cy="296.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="578.2" cy="305.4" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="582.3" cy="344.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="484.5" cy="342.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="485.8" cy="291.4" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="537.2" cy="340.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="603.0" cy="270.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="586.0" cy="306.1" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="543.7" cy="297.8" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="551.8" cy="295.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="487.3" cy="334.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="604.2" cy="364.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="609.1" cy="308.3" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="515.6" cy="290.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="465.1" cy="309.1" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="564.4" cy="298.4" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="589.4" cy="356.1" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="580.6" cy="337.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="669.6" cy="315.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="517.8" cy="341.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="624.5" cy="298.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="603.4" cy="268.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="673.2" cy="310.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="671.5" cy="332.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="657.5" cy="304.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="534.9" cy="294.6" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="538.3" cy="339.7" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="579.6" cy="318.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="631.9" cy="325.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="501.0" cy="342.2" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="642.0" cy="337.3" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="633.4" cy="331.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="478.4" cy="317.9" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="619.4" cy="280.5" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<circle cx="464.0" cy="303.0" r="2.7" fill="#1c7ed6" fill-opacity="0.6"/>
+<text x="570" y="252" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.5px" font-weight="700" fill="#1864ab" text-anchor="middle">训练探索过的 (s, a)</text>
+<line x1="694" y1="110" x2="694" y2="416" stroke="#0ca678" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="906" y1="110" x2="906" y2="416" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4"/>
+<rect x="448" y="122" width="232" height="27" rx="7" fill="#edf4fa" stroke="#74c0fc" stroke-width="1.3"/>
+<text x="564" y="140" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12px" font-weight="700" fill="#1864ab" text-anchor="middle">1. 训练分布内 (平地正常走)</text>
+<rect x="704" y="122" width="192" height="27" rx="7" fill="#e6fcf5" stroke="#38d9a9" stroke-width="1.5"/>
+<text x="800" y="140" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12px" font-weight="700" fill="#087f5b" text-anchor="middle">2. 轻微碰撞 (OOD 泛化幸存)</text>
+<rect x="916" y="122" width="208" height="27" rx="7" fill="#ffe3e3" stroke="#ffa8a8" stroke-width="1.3"/>
+<text x="1020" y="140" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12px" font-weight="700" fill="#c92a2a" text-anchor="middle">3. 剧烈碰撞 (OOD 动作失效)</text>
+<path d="M 448.0 334.0 L 457.6 334.2 L 467.2 334.1 L 476.8 333.7 L 486.4 332.8 L 496.0 331.3 L 505.6 329.6 L 515.2 327.6 L 524.8 325.6 L 534.4 323.8 L 544.0 322.4 L 553.6 321.6 L 563.2 321.2 L 572.8 321.2 L 582.4 321.4 L 592.0 321.7 L 601.6 321.7 L 611.2 321.3 L 620.8 320.5 L 630.4 319.2 L 640.0 317.5 L 649.6 315.6 L 659.2 313.7 L 668.8 312.1 L 678.4 310.9 L 688.0 310.2" fill="none" stroke="#e8590c" stroke-width="3.8" stroke-linecap="round"/>
+<path d="M 697.6 313.7 L 707.2 312.8 L 716.8 311.8 L 726.4 310.9 L 736.0 310.0 L 745.6 309.1 L 755.2 308.2 L 764.8 307.3 L 774.4 306.4 L 784.0 305.5 L 793.6 304.7 L 803.2 303.8 L 812.8 303.0 L 822.4 302.1 L 832.0 301.3 L 841.6 300.5 L 851.2 299.7 L 860.8 298.9 L 870.4 298.2 L 880.0 297.4 L 889.6 296.7 L 899.2 296.0 L 908.8 294.8" fill="none" stroke="#f76707" stroke-width="4.0" stroke-linecap="round"/>
+<path d="M 908.8 295.3 L 918.4 297.1 L 928.0 299.1 L 937.6 301.2 L 947.2 303.3 L 956.8 305.5 L 966.4 307.8 L 976.0 310.1 L 985.6 312.4 L 995.2 314.7 L 1004.8 317.1 L 1014.4 319.5 L 1024.0 321.9 L 1033.6 324.3 L 1043.2 326.0 L 1052.8 326.0 L 1062.4 326.0 L 1072.0 326.0 L 1081.6 326.0 L 1091.2 326.0 L 1100.8 326.0 L 1110.4 326.0 L 1120.0 326.0" fill="none" stroke="#e8590c" stroke-width="3.8" stroke-dasharray="8 5" stroke-linecap="round"/>
+<circle cx="697.6" cy="313.7" r="5" fill="#ffffff" stroke="#0ca678" stroke-width="2.8"/>
+<circle cx="908.8" cy="294.8" r="5.5" fill="#ffffff" stroke="#e03131" stroke-width="2.8"/>
+<circle cx="1120.0" cy="326.0" r="7" fill="#e03131"/>
+<text x="1120.0" y="330.0" font-family='"SFMono-Regular", Menlo, Consolas, monospace' font-size="11px" font-weight="700" fill="#ffffff" text-anchor="middle">×</text>
+<rect x="712" y="160" width="268" height="44" rx="8" fill="#ebfbee" stroke="#2b8a3e" stroke-width="1.7"/>
+<text x="846" y="178" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.2px" font-weight="700" fill="#2b8a3e" text-anchor="middle">★ 未在训练中、但 Action 足够好的区域</text>
+<text x="846" y="195" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11px" fill="#2f9e44" text-anchor="middle">（只要动作落在这条绿带内，机器人就能稳住不摔）</text>
+<line x1="889" y1="204" x2="914" y2="244" stroke="#2b8a3e" stroke-width="1.8" marker-end="url(#greenPtr)"/>
+<rect x="704" y="340" width="192" height="52" rx="8" fill="#e6fcf5" stroke="#0ca678" stroke-width="1.7"/>
+<text x="800" y="360" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11.8px" font-weight="700" fill="#087f5b" text-anchor="middle">✓ 没练过碰撞，但仍稳住!</text>
+<text x="800" y="379" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="10.8px" fill="#099268" text-anchor="middle">模型泛化出的 a 仍落在绿带内</text>
+<line x1="800" y1="340" x2="800" y2="308" stroke="#0ca678" stroke-width="1.6" stroke-dasharray="3 2"/>
+<rect x="916" y="340" width="208" height="52" rx="8" fill="#fff4e6" fill-opacity="0.96" stroke="#f76707" stroke-width="1.7"/>
+<text x="1020" y="360" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11.8px" font-weight="700" fill="#d9480f" text-anchor="middle">✕ 穿出“足够好”绿带 ➔ 摔倒</text>
+<text x="1020" y="379" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="10.8px" fill="#c92a2a" text-anchor="middle">碰撞太剧烈，外推动作彻底失真</text>
+<text x="1124" y="408" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="11px" font-weight="600" fill="#868e96" text-anchor="end">整个外框 = 真实世界所有可能的 (s, a) 空间</text>
+<line x1="434" y1="416" x2="1144" y2="416" stroke="#343a40" stroke-width="2.2" marker-end="url(#axisArrow)"/>
+<line x1="434" y1="416" x2="434" y2="100" stroke="#343a40" stroke-width="2.2" marker-end="url(#axisArrow)"/>
+<text x="564" y="441" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12px" font-weight="600" fill="#495057" text-anchor="middle">平地正常行走 s</text>
+<text x="800" y="441" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12px" font-weight="700" fill="#087f5b" text-anchor="middle">轻微碰撞 s (未训练)</text>
+<text x="1020" y="441" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12px" font-weight="700" fill="#c92a2a" text-anchor="middle">剧烈碰撞 s (远端 OOD)</text>
+<text x="408" y="263.0" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.5px" font-weight="600" fill="#343a40" text-anchor="middle" transform="rotate(-90 408 263.0)">关节控制动作 Action a</text>
+<rect x="38" y="486" width="1104" height="62" rx="14" fill="#f8f6f0" stroke="#e5dfd1" stroke-width="1.6"/>
+<rect x="58" y="505" width="24" height="22" rx="4" fill="#ffffff" stroke="#495057" stroke-width="2"/>
+<text x="90" y="521" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.8px" font-weight="700" fill="#1e2321">真实世界全部 (s, a)</text>
+<rect x="246" y="505" width="26" height="22" rx="6" fill="#d0ebff" stroke="#1971c2" stroke-width="1.8" stroke-dasharray="4 2"/>
+<circle cx="255" cy="513" r="2.2" fill="#1c7ed6"/>
+<circle cx="264" cy="519" r="2.2" fill="#1c7ed6"/>
+<text x="280" y="521" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.8px" font-weight="700" fill="#1864ab">训练中包含的 (s, a)</text>
+<rect x="438" y="505" width="28" height="22" rx="5" fill="#8ce99a" fill-opacity="0.65" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="4 2"/>
+<text x="474" y="521" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.8px" font-weight="700" fill="#2b8a3e">未在训练中、但 Action 足够好的 (s, a) 区域</text>
+<line x1="774" y1="516" x2="798" y2="516" stroke="#e8590c" stroke-width="3.8" stroke-linecap="round"/>
+<line x1="800" y1="516" x2="820" y2="516" stroke="#e8590c" stroke-width="3.8" stroke-dasharray="5 3" stroke-linecap="round"/>
+<text x="828" y="521" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif' font-size="12.8px" font-weight="700" fill="#d9480f">模型学会并输出的策略 (s, π(s))</text>
+</svg>

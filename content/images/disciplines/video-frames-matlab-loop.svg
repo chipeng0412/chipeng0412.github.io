@@ -1,0 +1,89 @@
+<svg viewBox="0 0 760 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A video is a sequence of frames; each MATLAB loop iteration renders one frame">
+  <style>
+    text { font-family: "Inter", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+    .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+    @keyframes playhead {
+      0%, 22%   { transform: translateX(0px); }
+      25%, 47%  { transform: translateX(118px); }
+      50%, 72%  { transform: translateX(236px); }
+      75%, 100% { transform: translateX(536px); }
+    }
+    .playhead { animation: playhead 2.4s steps(1, end) infinite; }
+  </style>
+
+  <rect x="0" y="0" width="760" height="392" rx="14" fill="#FCF9F1"/>
+
+  <!-- Top caption -->
+  <text x="380" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#1E2321">A video is just frames shown quickly</text>
+  <text x="380" y="50" text-anchor="middle" font-size="12" fill="#767F7A">e.g. 30 frames per second → our eyes see continuous motion</text>
+
+  <!-- Film strip -->
+  <rect x="40" y="62" width="680" height="116" rx="8" fill="#1E2321"/>
+  <g fill="#FCF9F1" opacity="0.85">
+    <rect x="52" y="68" width="12" height="7" rx="2"/><rect x="80" y="68" width="12" height="7" rx="2"/><rect x="108" y="68" width="12" height="7" rx="2"/><rect x="136" y="68" width="12" height="7" rx="2"/><rect x="164" y="68" width="12" height="7" rx="2"/><rect x="192" y="68" width="12" height="7" rx="2"/><rect x="220" y="68" width="12" height="7" rx="2"/><rect x="248" y="68" width="12" height="7" rx="2"/><rect x="276" y="68" width="12" height="7" rx="2"/><rect x="304" y="68" width="12" height="7" rx="2"/><rect x="332" y="68" width="12" height="7" rx="2"/><rect x="360" y="68" width="12" height="7" rx="2"/><rect x="388" y="68" width="12" height="7" rx="2"/><rect x="416" y="68" width="12" height="7" rx="2"/><rect x="444" y="68" width="12" height="7" rx="2"/><rect x="472" y="68" width="12" height="7" rx="2"/><rect x="500" y="68" width="12" height="7" rx="2"/><rect x="528" y="68" width="12" height="7" rx="2"/><rect x="556" y="68" width="12" height="7" rx="2"/><rect x="584" y="68" width="12" height="7" rx="2"/><rect x="612" y="68" width="12" height="7" rx="2"/><rect x="640" y="68" width="12" height="7" rx="2"/><rect x="668" y="68" width="12" height="7" rx="2"/><rect x="696" y="68" width="12" height="7" rx="2"/>
+    <rect x="52" y="165" width="12" height="7" rx="2"/><rect x="80" y="165" width="12" height="7" rx="2"/><rect x="108" y="165" width="12" height="7" rx="2"/><rect x="136" y="165" width="12" height="7" rx="2"/><rect x="164" y="165" width="12" height="7" rx="2"/><rect x="192" y="165" width="12" height="7" rx="2"/><rect x="220" y="165" width="12" height="7" rx="2"/><rect x="248" y="165" width="12" height="7" rx="2"/><rect x="276" y="165" width="12" height="7" rx="2"/><rect x="304" y="165" width="12" height="7" rx="2"/><rect x="332" y="165" width="12" height="7" rx="2"/><rect x="360" y="165" width="12" height="7" rx="2"/><rect x="388" y="165" width="12" height="7" rx="2"/><rect x="416" y="165" width="12" height="7" rx="2"/><rect x="444" y="165" width="12" height="7" rx="2"/><rect x="472" y="165" width="12" height="7" rx="2"/><rect x="500" y="165" width="12" height="7" rx="2"/><rect x="528" y="165" width="12" height="7" rx="2"/><rect x="556" y="165" width="12" height="7" rx="2"/><rect x="584" y="165" width="12" height="7" rx="2"/><rect x="612" y="165" width="12" height="7" rx="2"/><rect x="640" y="165" width="12" height="7" rx="2"/><rect x="668" y="165" width="12" height="7" rx="2"/><rect x="696" y="165" width="12" height="7" rx="2"/>
+  </g>
+
+  <!-- Frames: sphere grows as camera zooms in -->
+  <g>
+    <rect x="60" y="82" width="104" height="76" rx="4" fill="#FCF9F1"/>
+    <circle cx="112" cy="120" r="12" fill="#EDF4FA" stroke="#265885" stroke-width="1.6"/>
+    <ellipse cx="112" cy="120" rx="12" ry="4" fill="none" stroke="#265885" stroke-width="1" opacity="0.6"/>
+
+    <rect x="178" y="82" width="104" height="76" rx="4" fill="#FCF9F1"/>
+    <circle cx="230" cy="120" r="17" fill="#EDF4FA" stroke="#265885" stroke-width="1.6"/>
+    <ellipse cx="230" cy="120" rx="17" ry="5.5" fill="none" stroke="#265885" stroke-width="1" opacity="0.6"/>
+
+    <rect x="296" y="82" width="104" height="76" rx="4" fill="#FCF9F1"/>
+    <circle cx="348" cy="120" r="23" fill="#EDF4FA" stroke="#265885" stroke-width="1.6"/>
+    <ellipse cx="348" cy="120" rx="23" ry="7.5" fill="none" stroke="#265885" stroke-width="1" opacity="0.6"/>
+
+    <text x="485" y="127" text-anchor="middle" font-size="22" font-weight="700" fill="#FCF9F1" letter-spacing="6">···</text>
+
+    <rect x="596" y="82" width="104" height="76" rx="4" fill="#FCF9F1"/>
+    <circle cx="648" cy="120" r="33" fill="#EDF4FA" stroke="#265885" stroke-width="1.6"/>
+    <ellipse cx="648" cy="120" rx="33" ry="11" fill="none" stroke="#265885" stroke-width="1" opacity="0.6"/>
+  </g>
+
+  <!-- Moving playhead highlight -->
+  <rect class="playhead" x="57" y="79" width="110" height="82" rx="6" fill="none" stroke="#D65A31" stroke-width="3"/>
+
+  <!-- Frame labels -->
+  <g class="mono" font-size="12" fill="#4C5551" text-anchor="middle">
+    <text x="112" y="196">Frame 1</text>
+    <text x="230" y="196">Frame 2</text>
+    <text x="348" y="196">Frame 3</text>
+    <text x="648" y="196">Frame N</text>
+  </g>
+
+  <!-- Link: each iteration produces one frame -->
+  <path d="M380 262 C 380 236, 352 228, 350 206" fill="none" stroke="#D65A31" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <path d="M344 213 L350 204 L356 213" fill="none" stroke="#D65A31" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="392" y="232" font-size="12" font-style="italic" fill="#A63E1B">each loop iteration → one frame</text>
+
+  <!-- MATLAB loop -->
+  <text x="60" y="244" class="mono" font-size="13" font-weight="700" fill="#1E2321">for i = 1:100</text>
+
+  <rect x="60" y="262" width="180" height="62" rx="10" fill="#FDF1EC" stroke="#D65A31" stroke-width="1.6"/>
+  <text x="150" y="286" text-anchor="middle" font-size="13" font-weight="700" fill="#A63E1B">① Update scene</text>
+  <text x="150" y="308" text-anchor="middle" class="mono" font-size="12" fill="#4C5551">camzoom(1.01)</text>
+
+  <rect x="290" y="262" width="180" height="62" rx="10" fill="#EDF4FA" stroke="#265885" stroke-width="1.6"/>
+  <text x="380" y="286" text-anchor="middle" font-size="13" font-weight="700" fill="#1C466B">② Draw this frame</text>
+  <text x="380" y="308" text-anchor="middle" class="mono" font-size="12" fill="#4C5551">drawnow</text>
+
+  <rect x="520" y="262" width="180" height="62" rx="10" fill="#ECF6F0" stroke="#2F7354" stroke-width="1.6"/>
+  <text x="610" y="286" text-anchor="middle" font-size="13" font-weight="700" fill="#1F593D">③ Wait a moment</text>
+  <text x="610" y="308" text-anchor="middle" class="mono" font-size="12" fill="#4C5551">pause(0.02)</text>
+
+  <!-- Step arrows -->
+  <g stroke="#1E2321" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M244 293 L284 293"/><path d="M278 287 L285 293 L278 299"/>
+    <path d="M474 293 L514 293"/><path d="M508 287 L515 293 L508 299"/>
+    <!-- Loop back -->
+    <path d="M610 328 L610 352 Q610 360 602 360 L158 360 Q150 360 150 352 L150 332"/>
+    <path d="M144 338 L150 330 L156 338"/>
+  </g>
+  <rect x="318" y="350" width="124" height="20" rx="4" fill="#FCF9F1"/>
+  <text x="380" y="364" text-anchor="middle" font-size="12" fill="#767F7A">next i → next frame</text>
+</svg>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Groot2 BehaviorTree Viewer (macOS Web Edition) · Booster T1</title>
+<style>
+  :root {
+    --bg: #181a20;
+    --panel: #21242c;
+    --panel-2: #2a2e39;
+    --border: #383e4e;
+    --text: #eef1f7;
+    --muted: #9aa3b5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    overflow: hidden;
+  }
+  aside {
+    width: 275px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+  .brand {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand span.badge {
+    font-size: 11px;
+    background: #3b5bdb;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .upload-box {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .btn {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: #748ffc; background: #323746; }
+  .btn.primary { background: #3b5bdb; border-color: #4c6ef5; }
+  .btn.primary:hover { background: #4c6ef5; }
+  .tree-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+  .tree-item {
+    padding: 9px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 4px;
+    border: 1px solid transparent;
+  }
+  .tree-item:hover { background: var(--panel-2); }
+  .tree-item.active {
+    background: rgba(59, 91, 219, 0.24);
+    border-color: #4c6ef5;
+  }
+  .tree-item .t-id { font-weight: 700; font-size: 13.5px; }
+  .tree-item .t-file { font-size: 11.5px; color: var(--muted); margin-top: 2px; font-family: monospace; }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .toolbar {
+    height: 48px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 10px;
+  }
+  .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 8px; }
+  .legend {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 10px;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  #canvasWrap {
+    flex: 1;
+    overflow: hidden;
+    cursor: grab;
+    background-image: radial-gradient(#2d3240 1px, transparent 1px);
+    background-size: 20px 20px;
+    position: relative;
+  }
+  #canvasWrap.dragging { cursor: grabbing; }
+  #xmlModal {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 460px;
+    max-height: 58vh;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #xmlModal.open { display: flex; }
+  #xmlModal pre {
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #dbe4ff;
+    font-family: "SFMono-Regular", Menlo, monospace;
+  }
+  .hint-bar {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    background: rgba(33,36,44,0.9);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <span>🌳 Groot2 Mac Viewer</span>
+      <span class="badge">BT.CPP v4</span>
+    </div>
+    <div class="upload-box">
+      <label class="btn" style="display:block;text-align:center;">
+        📂 打開任意本地 .xml 行為樹
+        <input type="file" id="fileInput" accept=".xml" style="display:none;" />
+      </label>
+    </div>
+    <div class="tree-list" id="treeList"></div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <strong id="curTitle" style="font-size:14px;"></strong>
+        <div class="legend">
+          <span><i class="dot" style="background:#3b5bdb"></i>Control 控制節點</span>
+          <span><i class="dot" style="background:#2b8a3e"></i>SubTree 子樹（點擊可跳轉）</span>
+          <span><i class="dot" style="background:#0c8599"></i>Action 動作節點</span>
+          <span><i class="dot" style="background:#ffd43b"></i>_while 條件</span>
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn" id="dirBtn">⇄ 切換橫向 / 縱向</button>
+        <button class="btn" id="fitBtn">⊡ 適應螢幕</button>
+        <button class="btn" id="xmlBtn">{ } 查看 XML 源碼</button>
+        <button class="btn primary" id="exportBtn">⬇ 導出 SVG 圖片</button>
+      </div>
+    </div>
+
+    <div id="canvasWrap">
+      <svg id="btSvg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <g id="viewport"></g>
+      </svg>
+      <div class="hint-bar">滑鼠拖曳平移 · 滾輪縮放 · 點擊綠色 SubTree 節點可直接跳入子行為樹</div>
+      <div id="xmlModal">
+        <div style="padding:8px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;">
+          <span>XML Source</span>
+          <button class="btn" id="closeXml" style="padding:2px 8px;">✕</button>
+        </div>
+        <pre id="xmlCode"></pre>
+      </div>
+    </div>
+  </main>
+
+<script>
+const TREES = [{"file": "assist.xml", "btId": "MainTree", "rawXml": "<!-- 用于在遥控比赛中用 AI 辅助操作者 -->\n\n<root BTCPP_format=\"4\" >\n    <include path=\"./subtrees/subtree_cam_find_and_track_ball.xml\" />\n\n     <BehaviorTree ID=\"MainTree\">\n        <Sequence name=\"root\">\n            <ReactiveSequence _while=\"control_state>=2\">\n               <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n               <SimpleChase _while=\"assist_chase\" stop_dist=\"0.0\" stop_angle=\"0.3\" vx_limit=\"1.5\" />\n               <Sequence _while=\"assist_kick\">\n                  <!-- <StepOnSpot /> -->\n                  <Kick speed_limit=\"0.9\" min_msec_kick=\"1000\"/>\n               </Sequence>\n            </ReactiveSequence>\n        </Sequence>\n     </BehaviorTree>\n</root>\n", "root": {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "root", "guard": "", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "control_state>=2", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SimpleChase", "kind": "action", "title": "SimpleChase", "subId": "", "name": "", "guard": "assist_chase", "ports": {"stop_dist": "0.0", "stop_angle": "0.3", "vx_limit": "1.5"}, "children": []}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "assist_kick", "ports": {}, "children": [{"tag": "Kick", "kind": "action", "title": "Kick", "subId": "", "name": "", "guard": "", "ports": {"speed_limit": "0.9", "min_msec_kick": "1000"}, "children": []}]}]}]}}, {"file": "chase.xml", "btId": "MainTree", "rawXml": "<!-- 用于演示追球 -->\n\n<root BTCPP_format=\"4\" >\n    <include path=\"./subtrees/subtree_cam_find_and_track_ball.xml\" />\n\n     <BehaviorTree ID=\"MainTree\">\n        <Sequence name=\"root\">\n            <ReactiveSequence>\n               <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" _while=\"control_state>=2\" />\n               <Sequence _while=\"control_state==3\" >\n                  <Sequence _while=\"!ball_location_known\" >\n                     <PlaySound sound=\"search\" />\n                     <RobotFindBall vyaw_limit=\"1.5\" />\n                  </Sequence>\n                  <Sequence _while=\"ball_location_known\" >\n                     <SimpleChase  stop_dist=\"1.0\" stop_angle=\"0.3\" />\n                     <PlaySound sound=\"playful\" _while=\"ball_range>=1.5\" />\n                     <PlaySound sound=\"exited\" _while=\"ball_range<1.0\" />\n                  </Sequence>\n               </Sequence>\n            </ReactiveSequence>\n        </Sequence>\n     </BehaviorTree>\n</root>\n", "root": {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "root", "guard": "", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "control_state>=2", "ports": {}, "children": []}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "control_state==3", "ports": {}, "children": [{"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "!ball_location_known", "ports": {}, "children": [{"tag": "PlaySound", "kind": "action", "title": "PlaySound", "subId": "", "name": "", "guard": "", "ports": {"sound": "search"}, "children": []}, {"tag": "RobotFindBall", "kind": "action", "title": "RobotFindBall", "subId": "", "name": "", "guard": "", "ports": {"vyaw_limit": "1.5"}, "children": []}]}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "ball_location_known", "ports": {}, "children": [{"tag": "SimpleChase", "kind": "action", "title": "SimpleChase", "subId": "", "name": "", "guard": "", "ports": {"stop_dist": "1.0", "stop_angle": "0.3"}, "children": []}, {"tag": "PlaySound", "kind": "action", "title": "PlaySound", "subId": "", "name": "", "guard": "ball_range>=1.5", "ports": {"sound": "playful"}, "children": []}, {"tag": "PlaySound", "kind": "action", "title": "PlaySound", "subId": "", "name": "", "guard": "ball_range<1.0", "ports": {"sound": "exited"}, "children": []}]}]}]}]}}, {"file": "game.xml", "btId": "MainTree", "rawXml": "<!-- 正式比赛专用 -->\n\n<root BTCPP_format=\"4\">\n    <include path=\"./subtrees/subtree_cam_find_and_track_ball.xml\" />\n    <include path=\"./subtrees/subtree_striker_play.xml\" />\n    <include path=\"./subtrees/subtree_goal_keeper_play.xml\" />\n    <include path=\"./subtrees/subtree_striker_freekick.xml\" />\n    <include path=\"./subtrees/subtree_goal_keeper_freekick.xml\" />\n    <include path=\"./subtrees/subtree_locate.xml\" />\n    <include path=\"./subtrees/subtree_auto_standup_and_locate.xml\" />\n    <BehaviorTree ID=\"MainTree\">\n        <Sequence name=\"root\">\n            <RunOnce><Script code=\"control_state=3\" /></RunOnce>\n            <ReactiveSequence _while=\"control_state==1 || assist_kick || go_manual || assist_chase\" >\n                <Speak text=\"manual\" />\n                <SimpleChase _while=\"assist_chase\" vx_limit=\"1.5\" vy_limit=\"0.1\" stop_dist=\"0.0\" stop_angle=\"0.3\" />\n                <Sequence _while=\"assist_kick\">\n                    <Kick speed_limit=\"0.9\" min_msec_kick=\"1000\"/>\n               </Sequence>\n            </ReactiveSequence>\n\n            <ReactiveSequence _while=\"control_state==2\" name=\"需要 pickup 时， 先走到进场位置， 然后按下 LT + A, 重新校准定位, 等待数秒后, 按 LT + B 继续比赛\">\n                <Speak text=\"locate\" />\n                <CamScanField  _while=\"!odom_calibrated\"/>\n                <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" _while=\"odom_calibrated\" />\n                <SelfLocateEnterField />\n\n            </ReactiveSequence>\n\n            <ReactiveSequence _while=\"control_state==3 && (!go_manual)\" name=\"包一层用于控制策略的开关, 3 为手柄 LT+B 的状态, 2 为 LT+A, 1 为 LT+X\">\n                <Speak text=\"auto\" />\n                <SubTree ID=\"AutoGetUpAndLocate\" _autoremap=\"true\" />\n                <ReactiveSequence _while=\"gc_is_under_penalty\" name=\"当前处于罚时状态, 或替补状态\">\n                    <SetVelocity />\n                    <CamScanField  _while=\"!odom_calibrated\"/>\n                    <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" _while=\"odom_calibrated\" />\n                    <SelfLocateEnterField />\n                </ReactiveSequence>\n\n                <ReactiveSequence _while=\"!gc_is_under_penalty\" name=\"没有罚时, 正常比赛\">\n                    <ReactiveSequence _while=\"gc_game_sub_state_type=='TIMEOUT'\" name=\"比赛暂停. 暂停时, game state 必为 INITIAL\">\n                        <SetVelocity />\n                        <CamScanField _while=\"!odom_calibrated\"/>\n                        <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" _while=\"odom_calibrated\" />\n                        <SelfLocateEnterField />\n                    </ReactiveSequence>\n\n                    <ReactiveSequence _while=\"gc_game_sub_state_type=='NONE'\" name=\"正常比赛\">\n                        <ReactiveSequence _while=\"gc_game_state=='INITIAL'\" name=\"在场外入场位置站好\">\n                            <CamScanField _while=\"!odom_calibrated\"/>\n                            <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" _while=\"odom_calibrated\" />\n                            <SelfLocateEnterField />\n                        </ReactiveSequence>\n\n                        <ReactiveSequence _while=\"gc_game_state=='READY'\" name=\"走到场内自己的起始位置\">\n                            <MoveHead pitch=\"0.35\" yaw=\"0.0\" />\n                            <GoToReadyPosition  vx_limit=\"0.7\" />\n                            <SubTree ID=\"Locate\" _autoremap=\"true\" />\n                        </ReactiveSequence>\n\n                        <ReactiveSequence _while=\"gc_game_state=='SET'\" name=\"站好等待比赛开始\">\n                            <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n                            <SetVelocity />\n                            <SubTree ID=\"Locate\" _autoremap=\"true\" />\n                        </ReactiveSequence>\n\n                        <ReactiveSequence _while=\"gc_game_state=='PLAY'\" name=\"比赛\">\n                            <SubTree ID=\"StrikerPlay\" _autoremap=\"true\" _while=\"player_role == 'striker'\" />\n                            <SubTree ID=\"GoalKeeperPlay\" _autoremap=\"true\" _while=\"player_role == 'goal_keeper'\" />\n                        </ReactiveSequence>\n\n                        <ReactiveSequence _while=\"gc_game_state=='END'\" name=\"比赛结束\">\n                            <SetVelocity />\n                        </ReactiveSequence>\n\n                    </ReactiveSequence>\n\n                    <ReactiveSequence _while=\"gc_game_sub_state_type=='FREE_KICK' && gc_game_state=='PLAY'\" name=\"开任意球\">\n                        <ReactiveSequence _while=\"gc_game_sub_state=='STOP'\">\n                            <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n                            <SubTree ID=\"Locate\" _autoremap=\"true\" _while=\"ball_location_known\"/>\n                            <SetVelocity />\n                        </ReactiveSequence>\n                        <ReactiveSequence _while=\"gc_game_sub_state=='GET_READY'\">\n                            <SubTree ID=\"Locate\" _autoremap=\"true\" _while=\"ball_location_known\" />\n                            <SubTree ID=\"StrikerFreekick\" _autoremap=\"true\" _while=\"player_role == 'striker'\" />\n                            <SubTree ID=\"GoalKeeperFreekick\" _autoremap=\"true\" _while=\"player_role == 'goal_keeper'\"/>\n                        </ReactiveSequence>\n                        <ReactiveSequence _while=\"gc_game_sub_state=='SET'\">\n                            <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n                            <SubTree ID=\"Locate\" _autoremap=\"true\" _while=\"ball_location_known\" />\n                            <SetVelocity />\n                        </ReactiveSequence>\n                    </ReactiveSequence>\n\n                </ReactiveSequence>\n            </ReactiveSequence>\n        </Sequence>\n    </BehaviorTree>\n</root>", "root": {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "root", "guard": "", "ports": {}, "children": [{"tag": "RunOnce", "kind": "decorator", "title": "RunOnce", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "Script", "kind": "action", "title": "Script", "subId": "", "name": "", "guard": "", "ports": {"code": "control_state=3"}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "control_state==1 || assist_kick || go_manual || assist_chase", "ports": {}, "children": [{"tag": "Speak", "kind": "action", "title": "Speak", "subId": "", "name": "", "guard": "", "ports": {"text": "manual"}, "children": []}, {"tag": "SimpleChase", "kind": "action", "title": "SimpleChase", "subId": "", "name": "", "guard": "assist_chase", "ports": {"vx_limit": "1.5", "vy_limit": "0.1", "stop_dist": "0.0", "stop_angle": "0.3"}, "children": []}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "assist_kick", "ports": {}, "children": [{"tag": "Kick", "kind": "action", "title": "Kick", "subId": "", "name": "", "guard": "", "ports": {"speed_limit": "0.9", "min_msec_kick": "1000"}, "children": []}]}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "需要 pickup 时， 先走到进场位置， 然后按下 LT + A, 重新校准定位, 等待数秒后, 按 LT + B 继续比赛", "guard": "control_state==2", "ports": {}, "children": [{"tag": "Speak", "kind": "action", "title": "Speak", "subId": "", "name": "", "guard": "", "ports": {"text": "locate"}, "children": []}, {"tag": "CamScanField", "kind": "action", "title": "CamScanField", "subId": "", "name": "", "guard": "!odom_calibrated", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "odom_calibrated", "ports": {}, "children": []}, {"tag": "SelfLocateEnterField", "kind": "action", "title": "SelfLocateEnterField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "包一层用于控制策略的开关, 3 为手柄 LT+B 的状态, 2 为 LT+A, 1 为 LT+X", "guard": "control_state==3 && (!go_manual)", "ports": {}, "children": [{"tag": "Speak", "kind": "action", "title": "Speak", "subId": "", "name": "", "guard": "", "ports": {"text": "auto"}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: AutoGetUpAndLocate", "subId": "AutoGetUpAndLocate", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "当前处于罚时状态, 或替补状态", "guard": "gc_is_under_penalty", "ports": {}, "children": [{"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "CamScanField", "kind": "action", "title": "CamScanField", "subId": "", "name": "", "guard": "!odom_calibrated", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "odom_calibrated", "ports": {}, "children": []}, {"tag": "SelfLocateEnterField", "kind": "action", "title": "SelfLocateEnterField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "没有罚时, 正常比赛", "guard": "!gc_is_under_penalty", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "比赛暂停. 暂停时, game state 必为 INITIAL", "guard": "gc_game_sub_state_type=='TIMEOUT'", "ports": {}, "children": [{"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "CamScanField", "kind": "action", "title": "CamScanField", "subId": "", "name": "", "guard": "!odom_calibrated", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "odom_calibrated", "ports": {}, "children": []}, {"tag": "SelfLocateEnterField", "kind": "action", "title": "SelfLocateEnterField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "正常比赛", "guard": "gc_game_sub_state_type=='NONE'", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "在场外入场位置站好", "guard": "gc_game_state=='INITIAL'", "ports": {}, "children": [{"tag": "CamScanField", "kind": "action", "title": "CamScanField", "subId": "", "name": "", "guard": "!odom_calibrated", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "odom_calibrated", "ports": {}, "children": []}, {"tag": "SelfLocateEnterField", "kind": "action", "title": "SelfLocateEnterField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "走到场内自己的起始位置", "guard": "gc_game_state=='READY'", "ports": {}, "children": [{"tag": "MoveHead", "kind": "action", "title": "MoveHead", "subId": "", "name": "", "guard": "", "ports": {"pitch": "0.35", "yaw": "0.0"}, "children": []}, {"tag": "GoToReadyPosition", "kind": "action", "title": "GoToReadyPosition", "subId": "", "name": "", "guard": "", "ports": {"vx_limit": "0.7"}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "站好等待比赛开始", "guard": "gc_game_state=='SET'", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "比赛", "guard": "gc_game_state=='PLAY'", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: StrikerPlay", "subId": "StrikerPlay", "name": "", "guard": "player_role == 'striker'", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: GoalKeeperPlay", "subId": "GoalKeeperPlay", "name": "", "guard": "player_role == 'goal_keeper'", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "比赛结束", "guard": "gc_game_state=='END'", "ports": {}, "children": [{"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "开任意球", "guard": "gc_game_sub_state_type=='FREE_KICK' && gc_game_state=='PLAY'", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "gc_game_sub_state=='STOP'", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "ball_location_known", "ports": {}, "children": []}, {"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "gc_game_sub_state=='GET_READY'", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "ball_location_known", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: StrikerFreekick", "subId": "StrikerFreekick", "name": "", "guard": "player_role == 'striker'", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: GoalKeeperFreekick", "subId": "GoalKeeperFreekick", "name": "", "guard": "player_role == 'goal_keeper'", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "gc_game_sub_state=='SET'", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "ball_location_known", "ports": {}, "children": []}, {"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}]}]}]}]}}, {"file": "subtrees/subtree_auto_standup_and_locate.xml", "btId": "AutoGetUpAndLocate", "rawXml": "<root BTCPP_format=\"4\" >\n   <BehaviorTree ID=\"AutoGetUpAndLocate\">\n      <Sequence name=\"root\">\n         <CheckAndStandUp />\n      </Sequence>\n   </BehaviorTree>\n</root>\n", "root": {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "root", "guard": "", "ports": {}, "children": [{"tag": "CheckAndStandUp", "kind": "action", "title": "CheckAndStandUp", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}}, {"file": "subtrees/subtree_cam_find_and_track_ball.xml", "btId": "CamFindAndTrackBall", "rawXml": "<!-- 摄像头跟踪球 -->\n\n<root BTCPP_format=\"4\" >\n  <BehaviorTree ID=\"CamFindAndTrackBall\">\n     <Sequence name=\"root\">\n         <IfThenElse>\n             <ScriptCondition        name=\"知道球的位置吗?\" code=\"ball_location_known || tm_ball_pos_reliable\" />\n             <Sequence               name=\"[Yes] -> 追踪球并调整位置\" >\n                <CamTrackBall />\n             </Sequence>\n             <Sequence               name=\"[No] -> 寻找之\">\n                <CamFindBall />\n             </Sequence>\n         </IfThenElse>\n     </Sequence>\n  </BehaviorTree>\n</root>\n", "root": {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "root", "guard": "", "ports": {}, "children": [{"tag": "IfThenElse", "kind": "control", "title": "IfThenElse", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "ScriptCondition", "kind": "action", "title": "ScriptCondition", "subId": "", "name": "知道球的位置吗?", "guard": "", "ports": {"code": "ball_location_known || tm_ball_pos_reliable"}, "children": []}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "[Yes] -> 追踪球并调整位置", "guard": "", "ports": {}, "children": [{"tag": "CamTrackBall", "kind": "action", "title": "CamTrackBall", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "[No] -> 寻找之", "guard": "", "ports": {}, "children": [{"tag": "CamFindBall", "kind": "action", "title": "CamFindBall", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}]}]}}, {"file": "subtrees/subtree_find_ball.xml", "btId": "FindBall", "rawXml": "<!-- 摄像头跟踪球 -->\n\n<root BTCPP_format=\"4\" >\n  <BehaviorTree ID=\"FindBall\">\n     <Sequence name=\"root\">\n        <ReactiveSequence>\n            <GoBackInField />\n            <CamFastScan />\n        </ReactiveSequence>\n        <TurnOnSpot rad=\"3.14\"  towards_ball=\"true\"/>\n        <ReactiveSequence>\n            <GoBackInField />\n            <CamFastScan />\n        </ReactiveSequence>\n        <ReactiveSequence>\n          <GoToReadyPosition  vx_limit=\"0.7\" />\n          <Sleep msec=\"5000\" />\n        </ReactiveSequence>\n      </Sequence>\n  </BehaviorTree>\n</root>\n", "root": {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "root", "guard": "", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "GoBackInField", "kind": "action", "title": "GoBackInField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "CamFastScan", "kind": "action", "title": "CamFastScan", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "TurnOnSpot", "kind": "action", "title": "TurnOnSpot", "subId": "", "name": "", "guard": "", "ports": {"rad": "3.14", "towards_ball": "true"}, "children": []}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "GoBackInField", "kind": "action", "title": "GoBackInField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "CamFastScan", "kind": "action", "title": "CamFastScan", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "GoToReadyPosition", "kind": "action", "title": "GoToReadyPosition", "subId": "", "name": "", "guard": "", "ports": {"vx_limit": "0.7"}, "children": []}, {"tag": "Sleep", "kind": "action", "title": "Sleep", "subId": "", "name": "", "guard": "", "ports": {"msec": "5000"}, "children": []}]}]}}, {"file": "subtrees/subtree_goal_keeper_freekick.xml", "btId": "GoalKeeperFreekick", "rawXml": "<root BTCPP_format=\"4\" >\n   <include path=\"./subtree_cam_find_and_track_ball.xml\" />\n   <include path=\"./subtree_find_ball.xml\" />\n   <include path=\"./subtree_locate.xml\" />\n   <BehaviorTree ID=\"GoalKeeperFreekick\">\n      <ReactiveSequence >\n         <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n         <GoToReadyPosition _while=\"!ball_location_known\" />\n         <GoToGoalBlockingPosition _while=\"ball_location_known\" />\n         <SelfLocate mode=\"trust_direction\" _while=\"odom_calibrated\" />\n      </ReactiveSequence>\n   </BehaviorTree>\n</root>\n", "root": {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "GoToReadyPosition", "kind": "action", "title": "GoToReadyPosition", "subId": "", "name": "", "guard": "!ball_location_known", "ports": {}, "children": []}, {"tag": "GoToGoalBlockingPosition", "kind": "action", "title": "GoToGoalBlockingPosition", "subId": "", "name": "", "guard": "ball_location_known", "ports": {}, "children": []}, {"tag": "SelfLocate", "kind": "action", "title": "SelfLocate", "subId": "", "name": "", "guard": "odom_calibrated", "ports": {"mode": "trust_direction"}, "children": []}]}}, {"file": "subtrees/subtree_goal_keeper_play.xml", "btId": "GoalKeeperPlay", "rawXml": "<root BTCPP_format=\"4\" >\n   <include path=\"./subtree_cam_find_and_track_ball.xml\" />\n   <include path=\"./subtree_find_ball.xml\" />\n   <include path=\"./subtree_locate.xml\" />\n   <BehaviorTree ID=\"GoalKeeperPlay\">\n      <ReactiveSequence >\n         <SelfLocate mode=\"trust_direction\" />\n         <SubTree ID=\"Locate\" _autoremap=\"true\" _while=\"decision!='find'\" />\n         <ReactiveSequence _while=\"wait_for_opponent_kickoff\" name=\"等待对方开球\">\n            <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n            <SetVelocity />\n         </ReactiveSequence>\n         <ReactiveSequence _while=\"!wait_for_opponent_kickoff\" name=\"已方开球或对方已经开球\">\n            <Sequence _while=\"ball_out\">\n               <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n               <GoBackInField />\n               <SubTree ID=\"Locate\" _autoremap=\"true\" _while=\"decision!='find'\" />\n            </Sequence>\n            <ReactiveSequence _while=\"!ball_out\">\n               <ReactiveSequence _while=\"wait_for_opponent_kickoff\" name=\"等待对方开球\">\n                  <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n                  <SetVelocity />\n               </ReactiveSequence>\n               <Sequence _while=\"!wait_for_opponent_kickoff\" name=\"正常比赛\">\n                  <Sequence>\n                     <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n                     <GoalieDecide decision_out=\"{decision}\" decision_in=\"{decision}\" chase_threshold=\"3.0\"/>\n                     <GoToGoalBlockingPosition _while=\"decision=='find'\" theta_tolerance=\"0.6\" />\n                     <GoToGoalBlockingPosition _while=\"decision == 'retreat'\" theta_tolerance=\"0.6\" />\n                     <Chase   _while=\"decision == 'chase'\"  vx_limit=\"0.8\"  vy_limit=\"0.3\"  vtheta_limit=\"1.0\"  dist=\"0.1\" safe_dist=\"0.5\" />\n                     <Adjust _while=\"decision =='adjust'\" turn_threshold=\"0.8\" range=\"0.2\" vx_limit=\"0.8\" vy_limit=\"0.6\" vtheta_limit=\"1.0\" vtheta_factor=\"4.5\" tangential_speed_far=\"0.9\" tangential_speed_near=\"0.3\" />\n                     <Kick _while=\"decision == 'kick'\" speed_limit=\"1.2\" min_msec_kick=\"600\"/>\n                  </Sequence>\n               </Sequence>\n            </ReactiveSequence>\n         </ReactiveSequence>\n      </ReactiveSequence>\n   </BehaviorTree>\n</root>\n", "root": {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "SelfLocate", "kind": "action", "title": "SelfLocate", "subId": "", "name": "", "guard": "", "ports": {"mode": "trust_direction"}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "decision!='find'", "ports": {}, "children": []}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "等待对方开球", "guard": "wait_for_opponent_kickoff", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "已方开球或对方已经开球", "guard": "!wait_for_opponent_kickoff", "ports": {}, "children": [{"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "ball_out", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "GoBackInField", "kind": "action", "title": "GoBackInField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "decision!='find'", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "!ball_out", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "等待对方开球", "guard": "wait_for_opponent_kickoff", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "正常比赛", "guard": "!wait_for_opponent_kickoff", "ports": {}, "children": [{"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "GoalieDecide", "kind": "action", "title": "GoalieDecide", "subId": "", "name": "", "guard": "", "ports": {"decision_out": "{decision}", "decision_in": "{decision}", "chase_threshold": "3.0"}, "children": []}, {"tag": "GoToGoalBlockingPosition", "kind": "action", "title": "GoToGoalBlockingPosition", "subId": "", "name": "", "guard": "decision=='find'", "ports": {"theta_tolerance": "0.6"}, "children": []}, {"tag": "GoToGoalBlockingPosition", "kind": "action", "title": "GoToGoalBlockingPosition", "subId": "", "name": "", "guard": "decision == 'retreat'", "ports": {"theta_tolerance": "0.6"}, "children": []}, {"tag": "Chase", "kind": "action", "title": "Chase", "subId": "", "name": "", "guard": "decision == 'chase'", "ports": {"vx_limit": "0.8", "vy_limit": "0.3", "vtheta_limit": "1.0", "dist": "0.1", "safe_dist": "0.5"}, "children": []}, {"tag": "Adjust", "kind": "action", "title": "Adjust", "subId": "", "name": "", "guard": "decision =='adjust'", "ports": {"turn_threshold": "0.8", "range": "0.2", "vx_limit": "0.8", "vy_limit": "0.6", "vtheta_limit": "1.0", "vtheta_factor": "4.5", "tangential_speed_far": "0.9", "tangential_speed_near": "0.3"}, "children": []}, {"tag": "Kick", "kind": "action", "title": "Kick", "subId": "", "name": "", "guard": "decision == 'kick'", "ports": {"speed_limit": "1.2", "min_msec_kick": "600"}, "children": []}]}]}]}]}]}}, {"file": "subtrees/subtree_locate.xml", "btId": "Locate", "rawXml": "<!-- 摄像头跟踪球 -->\n\n<root BTCPP_format=\"4\" >\n  <BehaviorTree ID=\"Locate\">\n     <Sequence name=\"root\">\n        <SelfLocate mode=\"trust_direction\" />\n        <SelfLocate1M msecs_interval=\"300\" max_dist=\"2.0\" max_drift=\"1.5\" />\n        <SelfLocate2T msecs_interval=\"300\" max_dist=\"2.0\" max_drift=\"1.5\" />\n        <SelfLocatePT msecs_interval=\"300\" max_dist=\"2.0\" max_drift=\"1.5\" />\n        <SelfLocateLT msecs_interval=\"300\" max_dist=\"2.0\" max_drift=\"1.5\" />\n        <SelfLocate2X msecs_interval=\"300\" max_dist=\"2.0\" max_drift=\"1.5\" />\n        <SelfLocateBorder msecs_interval=\"300\" max_dist=\"2.0\" max_drift=\"1.5\"/>\n     </Sequence>\n  </BehaviorTree>\n</root>\n", "root": {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "root", "guard": "", "ports": {}, "children": [{"tag": "SelfLocate", "kind": "action", "title": "SelfLocate", "subId": "", "name": "", "guard": "", "ports": {"mode": "trust_direction"}, "children": []}, {"tag": "SelfLocate1M", "kind": "action", "title": "SelfLocate1M", "subId": "", "name": "", "guard": "", "ports": {"msecs_interval": "300", "max_dist": "2.0", "max_drift": "1.5"}, "children": []}, {"tag": "SelfLocate2T", "kind": "action", "title": "SelfLocate2T", "subId": "", "name": "", "guard": "", "ports": {"msecs_interval": "300", "max_dist": "2.0", "max_drift": "1.5"}, "children": []}, {"tag": "SelfLocatePT", "kind": "action", "title": "SelfLocatePT", "subId": "", "name": "", "guard": "", "ports": {"msecs_interval": "300", "max_dist": "2.0", "max_drift": "1.5"}, "children": []}, {"tag": "SelfLocateLT", "kind": "action", "title": "SelfLocateLT", "subId": "", "name": "", "guard": "", "ports": {"msecs_interval": "300", "max_dist": "2.0", "max_drift": "1.5"}, "children": []}, {"tag": "SelfLocate2X", "kind": "action", "title": "SelfLocate2X", "subId": "", "name": "", "guard": "", "ports": {"msecs_interval": "300", "max_dist": "2.0", "max_drift": "1.5"}, "children": []}, {"tag": "SelfLocateBorder", "kind": "action", "title": "SelfLocateBorder", "subId": "", "name": "", "guard": "", "ports": {"msecs_interval": "300", "max_dist": "2.0", "max_drift": "1.5"}, "children": []}]}}, {"file": "subtrees/subtree_striker_freekick.xml", "btId": "StrikerFreekick", "rawXml": "<root BTCPP_format=\"4\" >\n   <include path=\"./subtree_cam_find_and_track_ball.xml\" />\n   <include path=\"./subtree_find_ball.xml\" />\n   <include path=\"./subtree_locate.xml\" />\n   <BehaviorTree ID=\"StrikerFreekick\">\n      <ReactiveSequence>\n         <ReactiveSequence _while=\"gc_is_sub_state_kickoff_side\" name=\"移动到开点球位置\">\n            <CamTrackBall _while=\"ball_location_known\" />\n            <CalcKickDir />\n            <SubTree ID=\"FindBall\" _while=\"!(ball_location_known || tm_ball_pos_reliable)\" _autoremap=\"true\" />\n            <GoToFreekickPosition _while=\"ball_location_known || tm_ball_pos_reliable\" side=\"attack\" vx_limit=\"0.7\" vy_limit=\"0.4\" />\n         </ReactiveSequence>\n         <ReactiveSequence _while=\"!gc_is_sub_state_kickoff_side\" name=\"移动到防守点球位置\">\n            <CamTrackBall _while=\"ball_location_known\" />\n            <CalcKickDir />\n            <SubTree ID=\"FindBall\" _while=\"!(ball_location_known || tm_ball_pos_reliable)\" _autoremap=\"true\" />\n            <GoToFreekickPosition _while=\"ball_location_known || tm_ball_pos_reliable\" side=\"defense\" />\n         </ReactiveSequence>\n      </ReactiveSequence>\n   </BehaviorTree>\n</root>\n", "root": {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "移动到开点球位置", "guard": "gc_is_sub_state_kickoff_side", "ports": {}, "children": [{"tag": "CamTrackBall", "kind": "action", "title": "CamTrackBall", "subId": "", "name": "", "guard": "ball_location_known", "ports": {}, "children": []}, {"tag": "CalcKickDir", "kind": "action", "title": "CalcKickDir", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: FindBall", "subId": "FindBall", "name": "", "guard": "!(ball_location_known || tm_ball_pos_reliable)", "ports": {}, "children": []}, {"tag": "GoToFreekickPosition", "kind": "action", "title": "GoToFreekickPosition", "subId": "", "name": "", "guard": "ball_location_known || tm_ball_pos_reliable", "ports": {"side": "attack", "vx_limit": "0.7", "vy_limit": "0.4"}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "移动到防守点球位置", "guard": "!gc_is_sub_state_kickoff_side", "ports": {}, "children": [{"tag": "CamTrackBall", "kind": "action", "title": "CamTrackBall", "subId": "", "name": "", "guard": "ball_location_known", "ports": {}, "children": []}, {"tag": "CalcKickDir", "kind": "action", "title": "CalcKickDir", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: FindBall", "subId": "FindBall", "name": "", "guard": "!(ball_location_known || tm_ball_pos_reliable)", "ports": {}, "children": []}, {"tag": "GoToFreekickPosition", "kind": "action", "title": "GoToFreekickPosition", "subId": "", "name": "", "guard": "ball_location_known || tm_ball_pos_reliable", "ports": {"side": "defense"}, "children": []}]}]}}, {"file": "subtrees/subtree_striker_play.xml", "btId": "StrikerPlay", "rawXml": "<root BTCPP_format=\"4\" >\n   <include path=\"./subtree_cam_find_and_track_ball.xml\" />\n   <include path=\"./subtree_find_ball.xml\" />\n   <include path=\"./subtree_locate.xml\" />\n   <BehaviorTree ID=\"StrikerPlay\">\n      <ReactiveSequence>\n         <SelfLocate mode=\"trust_direction\" />\n         <SubTree ID=\"Locate\" _autoremap=\"true\" _while=\"decision!='find'\" />\n         <ReactiveSequence _while=\"wait_for_opponent_kickoff\" name=\"等待对方开球\">\n            <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n            <SetVelocity />\n         </ReactiveSequence>\n         <ReactiveSequence _while=\"!wait_for_opponent_kickoff\" name=\"/正常比赛, 即已方开球或对方已经开球\">\n            <Sequence _while=\"ball_out\">\n               <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n               <GoBackInField />\n               <SubTree ID=\"Locate\" _autoremap=\"true\" _while=\"decision!='find'\" />\n            </Sequence>\n            <ReactiveSequence _while=\"!ball_out\">\n               <ReactiveSequence >\n                  <SubTree ID=\"CamFindAndTrackBall\" _autoremap=\"true\" />\n                  <CalcKickDir />\n                  <Sequence>\n                     <ReactiveSequence>\n                        <StrikerDecide decision_out=\"{decision}\" decision_in=\"{decision}\" chase_threshold=\"1.5\" />\n                        <SubTree ID=\"FindBall\" _while=\"decision=='find'\" _autoremap=\"true\" />\n                     </ReactiveSequence>\n                        <Assist _while=\"decision == 'assist'\" vx_limit = \"0.2\" vy_limit=\"0.2\" />\n                        <Chase   _while=\"decision == 'chase'\"  vx_limit=\"0.9\"  vy_limit=\"0.2\"  vtheta_limit=\"1.0\"  dist=\"0.1\" safe_dist=\"0.5\" />\n                        <Adjust _while=\"decision =='adjust'\" turn_threshold=\"0.5\" range=\"0.5\" vx_limit=\"0.5\" vy_limit=\"0.6\" vtheta_limit=\"1.5\" vtheta_factor=\"4.5\" tangential_speed_far=\"0.9\" tangential_speed_near=\"0.4\" />\n                        <Kick _while=\"decision == 'kick'\" speed_limit=\"0.8\" min_msec_kick=\"1000\" msecs_stablize=\"1000\"/>\n                        <Kick _while=\"decision == 'cross'\" speed_limit=\"0.4\" min_msec_kick=\"300\"/>\n                  </Sequence>\n               </ReactiveSequence>\n            </ReactiveSequence>\n         </ReactiveSequence>\n      </ReactiveSequence>\n   </BehaviorTree>\n</root>\n", "root": {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "SelfLocate", "kind": "action", "title": "SelfLocate", "subId": "", "name": "", "guard": "", "ports": {"mode": "trust_direction"}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "decision!='find'", "ports": {}, "children": []}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "等待对方开球", "guard": "wait_for_opponent_kickoff", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SetVelocity", "kind": "action", "title": "SetVelocity", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "/正常比赛, 即已方开球或对方已经开球", "guard": "!wait_for_opponent_kickoff", "ports": {}, "children": [{"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "ball_out", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "GoBackInField", "kind": "action", "title": "GoBackInField", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: Locate", "subId": "Locate", "name": "", "guard": "decision!='find'", "ports": {}, "children": []}]}, {"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "!ball_out", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "SubTree", "kind": "subtree", "title": "SubTree: CamFindAndTrackBall", "subId": "CamFindAndTrackBall", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "CalcKickDir", "kind": "action", "title": "CalcKickDir", "subId": "", "name": "", "guard": "", "ports": {}, "children": []}, {"tag": "Sequence", "kind": "control", "title": "Sequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "ReactiveSequence", "kind": "control", "title": "ReactiveSequence", "subId": "", "name": "", "guard": "", "ports": {}, "children": [{"tag": "StrikerDecide", "kind": "action", "title": "StrikerDecide", "subId": "", "name": "", "guard": "", "ports": {"decision_out": "{decision}", "decision_in": "{decision}", "chase_threshold": "1.5"}, "children": []}, {"tag": "SubTree", "kind": "subtree", "title": "SubTree: FindBall", "subId": "FindBall", "name": "", "guard": "decision=='find'", "ports": {}, "children": []}]}, {"tag": "Assist", "kind": "action", "title": "Assist", "subId": "", "name": "", "guard": "decision == 'assist'", "ports": {"vx_limit": "0.2", "vy_limit": "0.2"}, "children": []}, {"tag": "Chase", "kind": "action", "title": "Chase", "subId": "", "name": "", "guard": "decision == 'chase'", "ports": {"vx_limit": "0.9", "vy_limit": "0.2", "vtheta_limit": "1.0", "dist": "0.1", "safe_dist": "0.5"}, "children": []}, {"tag": "Adjust", "kind": "action", "title": "Adjust", "subId": "", "name": "", "guard": "decision =='adjust'", "ports": {"turn_threshold": "0.5", "range": "0.5", "vx_limit": "0.5", "vy_limit": "0.6", "vtheta_limit": "1.5", "vtheta_factor": "4.5", "tangential_speed_far": "0.9", "tangential_speed_near": "0.4"}, "children": []}, {"tag": "Kick", "kind": "action", "title": "Kick", "subId": "", "name": "", "guard": "decision == 'kick'", "ports": {"speed_limit": "0.8", "min_msec_kick": "1000", "msecs_stablize": "1000"}, "children": []}, {"tag": "Kick", "kind": "action", "title": "Kick", "subId": "", "name": "", "guard": "decision == 'cross'", "ports": {"speed_limit": "0.4", "min_msec_kick": "300"}, "children": []}]}]}]}]}]}}];
+const ID_MAP = {"MainTree": 0, "AutoGetUpAndLocate": 3, "CamFindAndTrackBall": 4, "FindBall": 5, "GoalKeeperFreekick": 6, "GoalKeeperPlay": 7, "Locate": 8, "StrikerFreekick": 9, "StrikerPlay": 10};
+
+let currentIdx = 1; // start on chase.xml so it fits super cleanly on first open; click game.xml or StrikerPlay on left!
+let horizontal = true;
+let panX = 40, panY = 40, scale = 1;
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function measureNode(n) {
+  const portEntries = Object.entries(n.ports || {});
+  const longest = Math.max(
+    n.title.length * 8.2 + 36,
+    n.guard ? (Math.min(n.guard.length, 36) * 6.8 + 52) : 0,
+    n.name ? Math.min(n.name.length * 12.5, 255) : 0,
+    ...portEntries.slice(0, 6).map(([k,v]) => (k.length + Math.min(String(v).length, 22)) * 6.8 + 30),
+    172
+  );
+  n._w = Math.min(Math.max(Math.round(longest), 172), 300);
+  n._h = 34 + (n.guard ? 22 : 0) + (n.name ? 20 : 0) + (portEntries.length ? Math.min(portEntries.length, 6) * 17 + 8 : 6);
+  (n.children || []).forEach(measureNode);
+}
+
+function layoutTree(n, depth) {
+  const kids = n.children || [];
+  const gapSib = 18;
+  if (!kids.length) {
+    n._span = horizontal ? n._h : n._w;
+    return n._span;
+  }
+  let total = 0;
+  kids.forEach((c, i) => {
+    total += layoutTree(c, depth + 1);
+    if (i > 0) total += gapSib;
+  });
+  n._span = Math.max(horizontal ? n._h : n._w, total);
+  return n._span;
+}
+
+function assignCoords(n, primaryPos, secondaryStart) {
+  const kids = n.children || [];
+  const myCenter = secondaryStart + n._span / 2;
+  if (horizontal) {
+    n._x = primaryPos;
+    n._y = myCenter - n._h / 2;
+  } else {
+    n._x = myCenter - n._w / 2;
+    n._y = primaryPos;
+  }
+  if (!kids.length) return;
+  const gapSib = 18;
+  const kidsTotal = kids.reduce((acc, c) => acc + c._span, 0) + gapSib * (kids.length - 1);
+  let cur = myCenter - kidsTotal / 2;
+  const nextPrimary = primaryPos + (horizontal ? n._w + 56 : n._h + 54);
+  kids.forEach((c) => {
+    assignCoords(c, nextPrimary, cur);
+    cur += c._span + gapSib;
+  });
+}
+
+function headerColor(n) {
+  if (n.kind === 'control') return n.tag.startsWith('Reactive') ? '#4c6ef5' : '#364fc7';
+  if (n.kind === 'subtree') return '#2b8a3e';
+  if (n.kind === 'decorator') return '#d9480f';
+  return '#0c8599';
+}
+
+function iconSymbol(n) {
+  if (n.tag === 'Sequence') return '→';
+  if (n.tag === 'ReactiveSequence') return 'R→';
+  if (n.tag === 'Fallback') return '?';
+  if (n.tag === 'ReactiveFallback') return 'R?';
+  if (n.kind === 'subtree') return '⊞';
+  if (n.kind === 'decorator') return '◇';
+  return '⚙';
+}
+
+function trunc(s, maxLen) {
+  return s.length > maxLen ? s.slice(0, maxLen - 1) + '…' : s;
+}
+
+function collectSvg(n, edges, nodes) {
+  const hc = headerColor(n);
+  const clickable = n.kind === 'subtree' && ID_MAP[n.subId] !== undefined;
+  let yCur = n._y + 28;
+  let inner = '';
+
+  inner += `<rect x="${n._x}" y="${n._y}" width="${n._w}" height="${n._h}" rx="8" fill="#232733" stroke="${clickable ? '#51cf66' : '#434a5e'}" stroke-width="${clickable ? 2 : 1.4}"/>`;
+  inner += `<path d="M${n._x} ${n._y+8} Q${n._x} ${n._y} ${n._x+8} ${n._y} L${n._x+n._w-8} ${n._y} Q${n._x+n._w} ${n._y} ${n._x+n._w} ${n._y+8} L${n._x+n._w} ${n._y+26} L${n._x} ${n._y+26} Z" fill="${hc}"/>`;
+  inner += `<text x="${n._x+10}" y="${n._y+17.5}" fill="#ffffff" font-size="12.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,sans-serif">${esc(iconSymbol(n))}  ${esc(trunc(n.title, 28))}</text>`;
+  if (clickable) {
+    inner += `<text x="${n._x+n._w-10}" y="${n._y+17}" fill="#d3f9d8" font-size="11" text-anchor="end" font-family="sans-serif">↗</text>`;
+  }
+
+  if (n.guard) {
+    inner += `<rect x="${n._x+8}" y="${yCur+3}" width="${n._w-16}" height="18" rx="4" fill="#3b2e14" stroke="#e67700" stroke-width="0.8"/>`;
+    inner += `<text x="${n._x+13}" y="${yCur+15.5}" fill="#ffd43b" font-size="11" font-family="SFMono-Regular,Menlo,monospace">while: ${esc(trunc(n.guard, 34))}</text>`;
+    yCur += 22;
+  }
+
+  if (n.name) {
+    inner += `<text x="${n._x+10}" y="${yCur+14}" fill="#a5b4fc" font-size="11.5" font-family="-apple-system,PingFang SC,sans-serif">${esc(trunc(n.name, 22))}</text>`;
+    yCur += 20;
+  }
+
+  const portEntries = Object.entries(n.ports || {}).slice(0, 6);
+  if (portEntries.length) {
+    yCur += 4;
+    portEntries.forEach(([k, v]) => {
+      inner += `<text x="${n._x+10}" y="${yCur+12}" fill="#9aa3b5" font-size="11" font-family="SFMono-Regular,Menlo,monospace"><tspan fill="#74c0fc">${esc(k)}</tspan>=${esc(trunc(String(v), 22))}</text>`;
+      yCur += 17;
+    });
+  }
+
+  if (clickable) {
+    nodes.push(`<g class="bt-sub-jump" data-sub="${esc(n.subId)}" style="cursor:pointer">${inner}</g>`);
+  } else {
+    nodes.push(`<g>${inner}</g>`);
+  }
+
+  (n.children || []).forEach((c) => {
+    let x1, y1, x2, y2, pathD;
+    if (horizontal) {
+      x1 = n._x + n._w;
+      y1 = n._y + n._h / 2;
+      x2 = c._x;
+      y2 = c._y + c._h / 2;
+      const mx = (x1 + x2) / 2;
+      pathD = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+    } else {
+      x1 = n._x + n._w / 2;
+      y1 = n._y + n._h;
+      x2 = c._x + c._w / 2;
+      y2 = c._y;
+      const my = (y1 + y2) / 2;
+      pathD = `M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`;
+    }
+    edges.push(`<path d="${pathD}" fill="none" stroke="#6c7693" stroke-width="1.8"/>`);
+    edges.push(`<circle cx="${x2}" cy="${y2}" r="3.2" fill="#9aa3b5"/>`);
+    collectSvg(c, edges, nodes);
+  });
+}
+
+function getBounds(n, b) {
+  b.minX = Math.min(b.minX, n._x);
+  b.minY = Math.min(b.minY, n._y);
+  b.maxX = Math.max(b.maxX, n._x + n._w);
+  b.maxY = Math.max(b.maxY, n._y + n._h);
+  (n.children || []).forEach((c) => getBounds(c, b));
+}
+
+function renderCurrent(fit = true) {
+  const t = TREES[currentIdx];
+  document.getElementById('curTitle').textContent = `${t.btId}  (${t.file})`;
+  document.getElementById('xmlCode').textContent = t.rawXml;
+  document.querySelectorAll('.tree-item').forEach((el, i) => {
+    el.classList.toggle('active', i === currentIdx);
+  });
+
+  const root = JSON.parse(JSON.stringify(t.root));
+  measureNode(root);
+  layoutTree(root, 0);
+  assignCoords(root, 30, 30);
+
+  const edges = [], nodes = [];
+  collectSvg(root, edges, nodes);
+
+  const vp = document.getElementById('viewport');
+  vp.innerHTML = edges.join('') + nodes.join('');
+
+  vp.querySelectorAll('.bt-sub-jump').forEach((g) => {
+    g.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetId = g.getAttribute('data-sub');
+      if (ID_MAP[targetId] !== undefined) {
+        currentIdx = ID_MAP[targetId];
+        renderCurrent(true);
+      }
+    });
+  });
+
+  const b = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
+  getBounds(root, b);
+  window._lastBounds = b;
+
+  if (fit) fitToScreen();
+  else applyTransform();
+}
+
+function applyTransform() {
+  document.getElementById('viewport').setAttribute('transform', `translate(${panX}, ${panY}) scale(${scale})`);
+}
+
+function fitToScreen() {
+  const b = window._lastBounds;
+  if (!b) return;
+  const wrap = document.getElementById('canvasWrap');
+  const ww = wrap.clientWidth - 60;
+  const wh = wrap.clientHeight - 60;
+  const tw = b.maxX - b.minX;
+  const th = b.maxY - b.minY;
+  scale = Math.min(1.15, Math.max(0.2, Math.min(ww / tw, wh / th)));
+  panX = (wrap.clientWidth - tw * scale) / 2 - b.minX * scale;
+  panY = (wrap.clientHeight - th * scale) / 2 - b.minY * scale;
+  applyTransform();
+}
+
+const listEl = document.getElementById('treeList');
+function rebuildList() {
+  listEl.innerHTML = '';
+  TREES.forEach((t, i) => {
+    const div = document.createElement('div');
+    div.className = 'tree-item' + (i === currentIdx ? ' active' : '');
+    div.innerHTML = `<div class="t-id">${esc(t.btId)}</div><div class="t-file">${esc(t.file)}</div>`;
+    div.onclick = () => { currentIdx = i; renderCurrent(true); };
+    listEl.appendChild(div);
+  });
+}
+rebuildList();
+
+const wrap = document.getElementById('canvasWrap');
+let dragging = false, sx = 0, sy = 0;
+wrap.addEventListener('mousedown', (e) => {
+  if (e.target.closest('#xmlModal')) return;
+  dragging = true; sx = e.clientX - panX; sy = e.clientY - panY;
+  wrap.classList.add('dragging');
+});
+window.addEventListener('mousemove', (e) => {
+  if (!dragging) return;
+  panX = e.clientX - sx; panY = e.clientY - sy;
+  applyTransform();
+});
+window.addEventListener('mouseup', () => { dragging = false; wrap.classList.remove('dragging'); });
+wrap.addEventListener('wheel', (e) => {
+  if (e.target.closest('#xmlModal')) return;
+  e.preventDefault();
+  const rect = wrap.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+  const factor = e.deltaY < 0 ? 1.1 : 0.91;
+  const nextScale = Math.min(2.5, Math.max(0.15, scale * factor));
+  panX = mx - (mx - panX) * (nextScale / scale);
+  panY = my - (my - panY) * (nextScale / scale);
+  scale = nextScale;
+  applyTransform();
+}, { passive: false });
+
+document.getElementById('dirBtn').onclick = () => { horizontal = !horizontal; renderCurrent(true); };
+document.getElementById('fitBtn').onclick = () => fitToScreen();
+document.getElementById('xmlBtn').onclick = () => document.getElementById('xmlModal').classList.toggle('open');
+document.getElementById('closeXml').onclick = () => document.getElementById('xmlModal').classList.remove('open');
+
+document.getElementById('exportBtn').onclick = () => {
+  const b = window._lastBounds;
+  const pad = 28;
+  const w = Math.ceil(b.maxX - b.minX + pad * 2);
+  const h = Math.ceil(b.maxY - b.minY + pad * 2);
+  const inner = document.getElementById('viewport').innerHTML;
+  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.minX - pad} ${b.minY - pad} ${w} ${h}" width="${w}" height="${h}"><rect x="${b.minX - pad}" y="${b.minY - pad}" width="${w}" height="${h}" fill="#181a20" rx="12"/>${inner}</svg>`;
+  const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${TREES[currentIdx].btId}-behavior-tree.svg`;
+  a.click();
+};
+
+const CTRL_SET = new Set(['Sequence','ReactiveSequence','Fallback','ReactiveFallback','Parallel','IfThenElse','WhileDoElse']);
+const DEC_SET = new Set(['RunOnce','Inverter','ForceSuccess','ForceFailure','Repeat','RetryUntilSuccessful','Timeout','Delay','KeepRunningUntilFailure']);
+function sanitizeXmlJs(raw) {
+  return raw.replace(/="([^"]*)"/g, (_, val) => {
+    const fixed = val.replace(/&(?!amp;|lt;|gt;|quot;|apos;)/g, '&amp;').replace(/</g, '&lt;');
+    return `="${fixed}"`;
+  });
+}
+function parseDomEl(el) {
+  const tag = el.tagName;
+  const ports = {};
+  let name = '', guard = '', subId = '';
+  for (const attr of el.attributes) {
+    if (attr.name === 'name') name = attr.value;
+    else if (attr.name === '_while') guard = attr.value;
+    else if (attr.name === '_autoremap') {}
+    else if (tag === 'SubTree' && attr.name === 'ID') subId = attr.value;
+    else ports[attr.name] = attr.value;
+  }
+  let kind = 'action', title = tag;
+  if (tag === 'SubTree') { kind = 'subtree'; title = 'SubTree: ' + subId; }
+  else if (CTRL_SET.has(tag)) kind = 'control';
+  else if (DEC_SET.has(tag)) kind = 'decorator';
+  return {
+    tag, kind, title, subId, name, guard, ports,
+    children: Array.from(el.children).map(parseDomEl)
+  };
+}
+document.getElementById('fileInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const raw = reader.result;
+    const doc = new DOMParser().parseFromString(sanitizeXmlJs(raw), 'text/xml');
+    doc.querySelectorAll('BehaviorTree').forEach((bt) => {
+      if (!bt.children.length) return;
+      const btId = bt.getAttribute('ID') || file.name;
+      const idx = TREES.length;
+      TREES.push({ file: file.name, btId, rawXml: raw, root: parseDomEl(bt.children[0]) });
+      ID_MAP[btId] = idx;
+      currentIdx = idx;
+    });
+    rebuildList();
+    renderCurrent(true);
+  };
+  reader.readAsText(file);
+});
+
+renderCurrent(true);
+</script>
+</body>
+</html>

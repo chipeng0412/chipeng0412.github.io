@@ -1,0 +1,11 @@
+{
+  "name": "chipeng-academic-home",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zhipeng Huang (黄旨鹏) — Illustrated Academic Homepage & Digital Garden (Bilingual ZH/EN)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs"
+  }
+}

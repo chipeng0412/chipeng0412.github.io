@@ -1,0 +1,335 @@
+{
+  "eyebrow_zh": "黄旨鹏 · 北京科技大学 自动化专业",
+  "eyebrow_en": "Zhipeng Huang · Automation @ USTB",
+  "headline_zh": "你好，我是黄旨鹏。",
+  "headline_en": "Hi, I'm Zhipeng Huang.",
+  "bio_zh": "我是北京科技大学自动化专业的本科生。这个主页一方面如实记录我本科阶段修读的课程与参与过的科研、工程实践；另一方面参考 adit.io 的方式，把自己在学习与实验中真正花心思推明白的概念画成简明的图解笔记。",
+  "bio_en": "I am an undergraduate student in Automation at the University of Science and Technology Beijing (USTB). Here I document my coursework, research, and hands-on robotics projects, alongside adit.io-inspired illustrated notes on technical concepts I have worked through.",
+  "snapshots": [
+    {
+      "label_zh": "教育背景 · Education",
+      "label_en": "Education",
+      "title_zh": "北京科技大学 · 自动化（本科）",
+      "title_en": "B.Eng. in Automation @ USTB",
+      "desc_zh": "2023 年入学，修读自动控制、现代控制、传感器、嵌入式与图像处理等自动化专业课程；2024 年暑期参加南洋理工大学 AI & GPT 访学项目。",
+      "desc_en": "Enrolled in 2023, studying control theory, sensors, embedded systems, and image processing; attended the NTU Singapore AI & GPT program in Summer 2024."
+    },
+    {
+      "label_zh": "科研尝试 · Research",
+      "label_en": "Research",
+      "title_zh": "民用航空非地面网络（NTN）综述",
+      "title_en": "Civil Aviation NTN Survey",
+      "desc_zh": "在刘向南老师指导下参与文献调研与综述写作，以第三作者录用于《电子与信息学报》（EI 收录，DOI: 10.11999/JEIT260348）。",
+      "desc_en": "Participated in literature survey and manuscript writing under Prof. Xiangnan Liu; accepted in Journal of Electronics & Information Technology (3rd author)."
+    },
+    {
+      "label_zh": "工程实践 · Robotics",
+      "label_en": "Hands-on Projects",
+      "title_zh": "机器人竞赛与四旋翼控制仿真",
+      "title_en": "Robotics Competitions & UAV Sim",
+      "desc_zh": "参与 ADORA2 MINI 轮式双臂巡检抓取、Booster T1 机器人足球联赛现场运维与配置，以及 MATLAB/Simulink 四旋翼简化闭环仿真。",
+      "desc_en": "Worked on ADORA2 MINI dual-arm inspection/grasping, Booster T1 robot soccer field deployment, and a simplified MATLAB/Simulink quadrotor simulation."
+    },
+    {
+      "label_zh": "学习笔记 · Study Logs",
+      "label_en": "Study Logs",
+      "title_zh": "专业课记录与公开课自学",
+      "title_en": "Coursework & Self-Study Notes",
+      "desc_zh": "记录校内自动化专业课程，以及 CS 61A、Missing Semester、机器学习、CS231n 与强化学习等公开课的学习与推导笔记。",
+      "desc_en": "Documenting USTB coursework alongside self-study notes in CS 61A, Missing Semester, Machine Learning, CS231n, and Reinforcement Learning."
+    }
+  ],
+  "education": [
+    {
+      "title_zh": "北京科技大学 · 自动化专业（本科）",
+      "title_en": "University of Science and Technology Beijing (USTB) · B.Eng. in Automation",
+      "date": "2023.09 – 至今",
+      "role_zh": "本科在读",
+      "role_en": "Undergraduate Student",
+      "bullets_zh": [
+        "加权平均分：80.7/100；GPA：3.16/4.0；英语：CET-4（通过），CET-6（453）",
+        "相关课程（成绩）：传感器原理（95）、<a class=\"cv-inline-link\" href=\"../courses/control-theory-and-cacsd/index.html\">控制系统计算机辅助设计（95）</a>、并行计算导论（94）、图像处理（87）、嵌入式控制系统（86）"
+      ],
+      "bullets_en": [
+        "Weighted Average: 80.7/100; GPA: 3.16/4.0; English: CET-4 (Passed), CET-6 (453)",
+        "Selected Courses (Scores): Principles of Sensors (95), <a class=\"cv-inline-link\" href=\"../courses/control-theory-and-cacsd/index.html\">Computer-Aided Design of Control Systems (95)</a>, Intro to Parallel Computing (94), Image Processing (87), Embedded Control Systems (86)"
+      ]
+    },
+    {
+      "title_zh": "南洋理工大学 · AI and GPT 访学项目",
+      "title_en": "Nanyang Technological University (NTU) · AI and GPT Visiting Program",
+      "date": "2024.08",
+      "role_zh": "暑期访学项目",
+      "role_en": "Summer Visiting Program",
+      "bullets_zh": [
+        "参加 AI 与 GPT 主题课程及项目实践，项目表现获 Distinct 等级。"
+      ],
+      "bullets_en": [
+        "Participated in AI and GPT themed coursework and group project practice; awarded Distinct grade."
+      ]
+    }
+  ],
+  "research": [
+    {
+      "title_zh": "面向民用航空的非地面网络架构与关键技术",
+      "title_en": "Non-Terrestrial Network Architectures and Key Technologies for Civil Aviation",
+      "date": "2026.05",
+      "role_zh": "《电子与信息学报》（EI Compendex 收录）· 第三作者",
+      "role_en": "Journal of Electronics & Information Technology (EI Compendex) · Third Author",
+      "bullets_zh": [
+        "在刘向南老师指导下，围绕民用航空场景中的非地面网络（NTN）、空天地一体化通信及民航通信保障开展研究。",
+        "参与文献调研与综述写作，重点关注网络架构、接入与移动性管理、资源管控及安全关键业务保障等问题。",
+        "论文以第三作者录用于《电子与信息学报》（EI Compendex 收录），已在线优先出版。"
+      ],
+      "bullets_en": [
+        "Conducted research on Non-Terrestrial Networks (NTN), space-air-ground integrated communications, and civil aviation communication assurance under the supervision of Prof. Xiangnan Liu.",
+        "Participated in literature review and survey writing, focusing on network architecture, access and mobility management, resource control, and safety-critical service assurance.",
+        "Accepted as third author in Journal of Electronics & Information Technology (EI Compendex), published Online First."
+      ],
+      "link_url": "https://doi.org/10.11999/JEIT260348",
+      "link_label_zh": "论文 DOI: 10.11999/JEIT260348",
+      "link_label_en": "DOI: 10.11999/JEIT260348",
+      "internal_url": "../projects/civil-aviation-ntn/index.html",
+      "internal_label_zh": "查看工作详情与论文 PDF 在线预览",
+      "internal_label_en": "View Details & Inline Paper PDF"
+    }
+  ],
+  "projects": [
+    {
+      "title_zh": "2026 世界人形机器人运动会 —— 园林场景园区管理岗",
+      "title_en": "2026 World Humanoid Robot Games — Park Management Scenario",
+      "date": "2026.08",
+      "internal_url": "../projects/humanoid-games/index.html",
+      "internal_label_zh": "查看硬件拓扑、SLAM 导航与眼在手标定图解",
+      "internal_label_en": "View Hardware Topology, SLAM & Eye-in-Hand Diagrams",
+      "photo_folder": "projects/humanoid-games",
+      "gallery": [],
+      "role_zh": "北科大双创鼎 AI 队队员",
+      "role_en": "Team Member, USTB Team",
+      "bullets_zh": [
+        "团队基于 ADORA2 MINI 轮式双臂机器人开发园区巡检系统，围绕自主导航、违规物品检测、机械臂指示与语音播报完成系统集成；系统部署于机器人本体的 NVIDIA Jetson 平台。",
+        "负责 VLM 节点通信与 Dora 数据流接口，使用 Python 统一编排系统启动与赛前检查，并维护航点导航、扬声器、机械臂及相机连接脚本。",
+        "实现将头部 Gemini 335 相机检测到的垃圾位置转换至机械臂坐标系，并完成腕部 Gemini 335 相机的眼在手标定；机械臂依据初定位接近目标，再通过腕部相机二次定位并抓取。"
+      ],
+      "bullets_en": [
+        "Developed a park patrol system with teammates on the ADORA2 MINI wheeled dual-arm robot (deployed on onboard NVIDIA Jetson), integrating autonomous navigation, prohibited-item detection, arm pointing/grasping, and voice announcements.",
+        "Handled VLM node communication and Dora dataflow interfaces; used Python to orchestrate unified system startup and pre-match checks, maintaining scripts for waypoint navigation, speaker, arm, and camera connections.",
+        "Transformed detected target coordinates from the head Gemini 335 camera to the arm frame and completed Eye-in-Hand calibration for the wrist Gemini 335 camera, enabling coarse approach followed by wrist-camera secondary localization and grasping."
+      ]
+    },
+    {
+      "title_zh": "RoBoLeague 机器人足球联赛（Booster T1）",
+      "title_en": "RoBoLeague Robot Soccer League (Booster T1)",
+      "date": "2026.01 – 2026.05",
+      "internal_url": "../projects/roboleague/index.html",
+      "internal_label_zh": "查看决策流程图、ROS 2 双主机架构与比赛现场照",
+      "internal_label_en": "View Decision Flowchart, ROS 2 Dual-PC Diagram & Photos",
+      "photo_folder": "projects/roboleague",
+      "gallery": [],
+      "role_zh": "参赛队员",
+      "role_en": "Team Member",
+      "bullets_zh": [
+        "基于加速进化官方 3v3 demo 参加 RoBoLeague 机器人足球联赛，先后参与三轮联赛；机器人在比赛中自主完成感知、决策与运动。",
+        "参与赛前部署与现场运行保障，使用 ROS 2、Linux 和 SSH 监控节点状态；比赛碰撞导致视觉节点掉线时，完成节点恢复与系统复检。",
+        "使用 Groot2 阅读并修改行为树文件，梳理行为树、ROS 2 节点、launch 与 config 文件之间的调用关系；按比赛要求修改机器人编号、角色、裁判机 IP 及相机标定等配置。"
+      ],
+      "bullets_en": [
+        "Participated in three rounds of the RoBoLeague 3v3 robot soccer league based on the official Booster T1 demo, where robots autonomously handled perception, decision-making, and locomotion.",
+        "Assisted pre-match deployment and field operations using ROS 2, Linux, and SSH to monitor node states; restored dropped vision nodes and re-verified the system after match collisions.",
+        "Used Groot2 to inspect and modify Behavior Tree files, traced call relationships across behavior trees, ROS 2 nodes, launch files, and configs, and updated robot IDs, roles, referee IPs, and camera calibration settings."
+      ]
+    },
+    {
+      "title_zh": "四旋翼无人机闭环控制仿真（MATLAB / Simulink）",
+      "title_en": "Quadrotor Closed-Loop Control Simulation (MATLAB / Simulink)",
+      "date": "2026.05",
+      "internal_url": "../projects/quadrotor/index.html",
+      "internal_label_zh": "查看三维闭环悬停仿真动画与动力学建模推导",
+      "internal_label_en": "View 3D Hover Simulation Video & Modeling Derivations",
+      "photo_folder": "projects/quadrotor",
+      "gallery": [],
+      "role_zh": "个人课程与自学练习项目",
+      "role_en": "Individual Practice Project",
+      "bullets_zh": [
+        "独立搭建简化仿真模型，包括旋翼推力、平动与转动动力学、电机混控及机体坐标系到世界坐标系的变换。",
+        "使用 PD 控制与状态积分使无人机从地面起飞至 1 m 目标高度并稳定悬停，编写 MATLAB 三维运动动画与轨迹可视化程序；模型采用简化参数，重点验证闭环控制流程。"
+      ],
+      "bullets_en": [
+        "Independently built a simplified simulation model covering rotor thrust, translational and rotational dynamics, motor mixing, and body-to-world coordinate transformations.",
+        "Used PD control and state integration to fly the quadrotor from the ground to a 1 m hover target and wrote 3D MATLAB animation/trajectory plots, using simplified parameters to verify the closed-loop workflow."
+      ]
+    }
+  ],
+  "teaching": [
+    {
+      "title_zh": "数字电子技术实验课程助教",
+      "title_en": "Teaching Assistant — Digital Electronics Lab",
+      "date": "2025.09 – 2026.01",
+      "role_zh": "北京科技大学",
+      "role_en": "University of Science and Technology Beijing",
+      "bullets_zh": [
+        "协助实验课堂教学、学生答疑与实验指导，帮助学生理解数字逻辑、电路实验与基础工程实践内容。"
+      ],
+      "bullets_en": [
+        "Assisted lab sessions, student Q&A, and hands-on circuit guidance to help undergraduates understand digital logic experiments."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "cat_zh": "控制与仿真",
+      "cat_en": "Control & Simulation",
+      "title_zh": "控制基础与建模练习",
+      "title_en": "Control Basics & Modeling",
+      "items_zh": "MATLAB / Simulink、自动控制原理与现代控制理论基础、简化四旋翼动力学建模与 PD 闭环仿真。",
+      "items_en": "MATLAB / Simulink, fundamentals of classical and modern control theory, simplified quadrotor modeling and PD simulation."
+    },
+    {
+      "cat_zh": "机器人实践",
+      "cat_en": "Robotics Practice",
+      "title_zh": "常用机器人工具与接口",
+      "title_en": "Robotics Tools & Interfaces",
+      "items_zh": "ROS 2 基础运维、Dora 数据流节点通信、Groot2 行为树配置、Orbbec Gemini 335 深度相机坐标转换与眼在手标定。",
+      "items_en": "Basic ROS 2 operations, Dora dataflow node integration, Groot2 behavior tree configuration, Orbbec Gemini 335 coordinate transforms and Eye-in-Hand calibration."
+    },
+    {
+      "cat_zh": "编程与工具",
+      "cat_en": "Programming & Tools",
+      "title_zh": "日常开发与实验环境",
+      "title_en": "Development & Environment",
+      "items_zh": "Python、C/C++ 基础、Linux 命令行与 SSH 调试、Git、LaTeX。",
+      "items_en": "Python, basic C/C++, Linux shell and SSH debugging, Git, LaTeX."
+    }
+  ],
+  "honors": [
+    {
+      "name_zh": "港澳及华侨学生奖学金（财政部、教育部设立）",
+      "name_en": "Hong Kong, Macao and Overseas Chinese Student Scholarship (MoF & MoE)",
+      "level_zh": "本科生三等奖",
+      "level_en": "Third-Class Undergraduate Scholarship",
+      "date": "2024"
+    },
+    {
+      "name_zh": "第二十届 CIMC“西门子杯”中国智能制造挑战赛",
+      "name_en": "20th CIMC 'Siemens Cup' China Intelligent Manufacturing Challenge",
+      "level_zh": "华北一赛区一等奖",
+      "level_en": "First Prize (North China Division I)",
+      "date": "2026"
+    },
+    {
+      "name_zh": "中国大学生计算机设计大赛北京市级赛",
+      "name_en": "Chinese Collegiate Computing Competition (Beijing Provincial)",
+      "level_zh": "二等奖",
+      "level_en": "Second Prize",
+      "date": "2025"
+    },
+    {
+      "name_zh": "第十五届全国大学生数学竞赛",
+      "name_en": "15th National College Mathematics Competition of China",
+      "level_zh": "非数学 A 类三等奖",
+      "level_en": "Third Prize (Non-Math Category A)",
+      "date": "2023.12"
+    },
+    {
+      "name_zh": "北京市第三十四届大学生数学竞赛",
+      "name_en": "34th Beijing Municipal College Mathematics Competition",
+      "level_zh": "非数学专业甲组三等奖",
+      "level_en": "Third Prize (Non-Math Division A)",
+      "date": "2023.12"
+    },
+    {
+      "name_zh": "2024 年北京市大学生音乐节",
+      "name_en": "2024 Beijing Collegiate Music Festival",
+      "level_zh": "金奖",
+      "level_en": "Gold Award",
+      "date": "2025.05"
+    },
+    {
+      "name_zh": "2025 年首都大学生心理健康季 AI 心鸣音乐会",
+      "name_en": "2025 Beijing Collegiate AI Resonance Concert",
+      "level_zh": "最终演出作品入选",
+      "level_en": "Selected Final Performance Work",
+      "date": "2025"
+    }
+  ],
+  "favorites": {
+    "books": [
+      {
+        "title_zh": "《大话移动通信》",
+        "title_en": "Vernacular Mobile Communications (大话移动通信)",
+        "author_zh": "张海君、郑伟、李杰 等编著（清华大学出版社）",
+        "author_en": "Haijun Zhang, Wei Zheng, Jie Li et al. (Tsinghua University Press)",
+        "tag_zh": "移动通信入门",
+        "tag_en": "Mobile Comms Intro",
+        "note_zh": "把原本繁琐抽象的移动通信原理与演进脉络，用平实生动的白话和原理图讲得清楚直观，让人读起来没有距离感。",
+        "note_en": "Explains mobile communication fundamentals and system evolution in approachable, plain language with clear schematic illustrations."
+      },
+      {
+        "title_zh": "《心流：最优体验心理学》",
+        "title_en": "Flow: The Psychology of Optimal Experience",
+        "author_zh": "米哈里·契克森米哈赖 (Mihaly Csikszentmihalyi)",
+        "author_en": "Mihaly Csikszentmihalyi",
+        "tag_zh": "专注与内心秩序",
+        "tag_en": "Focus & Optimal Experience",
+        "note_zh": "讨论人如何在清晰的目标、即时反馈以及“挑战与能力的平衡”中减少精神内耗、进入全神贯注的投入状态。",
+        "note_en": "Explores how clear goals, immediate feedback, and matching challenge to skill help quiet mental noise and foster deep concentration."
+      },
+      {
+        "title_zh": "《算法图解》(Grokking Algorithms) & adit.io",
+        "title_en": "Grokking Algorithms & adit.io",
+        "author_zh": "Aditya Y. Bhargava",
+        "author_en": "Aditya Y. Bhargava",
+        "tag_zh": "图解表达灵感",
+        "tag_en": "Visual Explanation",
+        "note_zh": "我非常喜欢他用简明插图一步步拆解技术概念的方式，这也是我想在这个主页尝试画图记笔记的原因。",
+        "note_en": "Inspired my goal of explaining technical ideas step by step with simple diagrams rather than walls of jargon.",
+        "link": "https://adit.io"
+      },
+      {
+        "title_zh": "《强化学习的数学原理》（配合公开课学习中）",
+        "title_en": "Mathematical Foundations of Reinforcement Learning (Currently Studying)",
+        "author_zh": "赵世钰 (西湖大学)",
+        "author_en": "Prof. Shiyu Zhao (Westlake University)",
+        "tag_zh": "在读教材",
+        "tag_en": "Currently Reading",
+        "note_zh": "正在跟随课程进度阅读，推导步骤写得很细致，帮我把以前学控制时的平衡点概念和强化学习的不动点联系了起来。",
+        "note_en": "Currently working through this textbook alongside the lectures; its step-by-step proofs helped me connect control equilibria with RL fixed points."
+      }
+    ],
+    "courses": [
+      {
+        "title_zh": "《控制系统计算机辅助设计》",
+        "title_en": "Computer-Aided Design of Control Systems",
+        "author_zh": "北京科技大学 · 自动化专业课",
+        "author_en": "University of Science and Technology Beijing · Automation Course",
+        "tag_zh": "校内专业课",
+        "tag_en": "USTB Coursework",
+        "note_zh": "把自动控制与现代控制里的数学模型放到 MATLAB / Simulink 中动手搭建仿真，直观看到参数与结构变化对系统动态响应的影响。",
+        "note_en": "Brings mathematical models from control theory to life in MATLAB / Simulink, making system dynamics and closed-loop responses tangible.",
+        "internal_slug": "control-theory-and-cacsd"
+      },
+      {
+        "title_zh": "UC Berkeley CS 61A — 计算机程序的构造和解释",
+        "title_en": "UC Berkeley CS 61A — Structure and Interpretation of Computer Programs",
+        "author_zh": "UC Berkeley",
+        "author_en": "UC Berkeley",
+        "tag_zh": "编程与抽象基础",
+        "tag_en": "Programming Foundations",
+        "note_zh": "围绕函数抽象、递归、数据抽象与环境图求值模型展开的一门计算机基础课程。",
+        "note_en": "A foundational computer science course focused on functional abstraction, recursion, data abstraction, and environment diagrams.",
+        "internal_slug": "cs61a"
+      },
+      {
+        "title_zh": "MIT Missing Semester — 计算机教育中缺失的一课",
+        "title_en": "MIT — The Missing Semester of Your CS Education",
+        "author_zh": "MIT CSAIL",
+        "author_en": "MIT CSAIL",
+        "tag_zh": "开发工具基础",
+        "tag_en": "Developer Tooling",
+        "note_zh": "系统讲解命令行环境、Shell 脚本、Git 版本控制与 SSH 等日常开发工具的实用课程。",
+        "note_en": "A practical course introducing everyday developer tools including the command line, shell scripting, Git, and SSH.",
+        "internal_slug": "missing-semester"
+      }
+    ]
+  }
+}
