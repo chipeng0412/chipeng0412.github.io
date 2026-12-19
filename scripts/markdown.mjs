@@ -5,14 +5,21 @@
 
 const GREEK_AND_SYMBOLS = {
   alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε',
-  zeta: 'ζ', eta: 'η', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', rho: 'ρ',
-  sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', omega: 'ω',
-  Delta: 'Δ', Gamma: 'Γ', Lambda: 'Λ', Omega: 'Ω', Phi: 'Φ', Pi: 'Π', Sigma: 'Σ',
+  zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'ϑ', iota: 'ι', kappa: 'κ',
+  lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', varpi: 'ϖ', rho: 'ρ',
+  varrho: 'ϱ', sigma: 'σ', varsigma: 'ς', tau: 'τ', upsilon: 'υ',
+  phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  Delta: 'Δ', Gamma: 'Γ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π',
+  Sigma: 'Σ', Upsilon: 'Υ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
   infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠',
-  approx: '≈', cdot: '·', times: '×', pm: '±', to: '→', rightarrow: '→',
-  leftarrow: '←', Rightarrow: '⇒', iff: '⟺', Leftrightarrow: '⟺',
-  in: '∈', forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
-  partial: '∂', nabla: '∇', otimes: '⊗', subset: '⊂', subseteq: '⊆'
+  approx: '≈', equiv: '≡', sim: '∼', simeq: '≃', propto: '∝',
+  cdot: '·', times: '×', pm: '±', circ: '∘',
+  dots: '…', ldots: '…', cdots: '⋯', vdots: '⋮', ddots: '⋱',
+  to: '→', rightarrow: '→', leftarrow: '←', Rightarrow: '⇒', mapsto: '↦',
+  iff: '⟺', Leftrightarrow: '⟺', nearrow: '↗',
+  in: '∈', notin: '∉', forall: '∀', exists: '∃', sum: '∑', prod: '∏', int: '∫',
+  partial: '∂', nabla: '∇', otimes: '⊗', subset: '⊂', subseteq: '⊆',
+  cup: '∪', cap: '∩', emptyset: '∅', perp: '⊥', parallel: '∥', mid: '∣'
 };
 
 function escapeHtml(str) {
@@ -107,8 +114,12 @@ function compileLatexTokens(tex) {
         i += 2;
         continue;
       }
-      if (tex[i + 1] === ',' || tex[i + 1] === ';' || tex[i + 1] === ' ') {
+      if (tex[i + 1] === ',' || tex[i + 1] === ';' || tex[i + 1] === ':' || tex[i + 1] === ' ') {
         nodes.push('<mspace width="0.22em"/>');
+        i += 2;
+        continue;
+      }
+      if (tex[i + 1] === '!') {
         i += 2;
         continue;
       }
@@ -236,7 +247,15 @@ function compileLatexTokens(tex) {
         }
         continue;
       }
-      if (['max', 'min', 'log', 'sin', 'cos', 'exp', 'Re', 'Im', 'sup', 'inf'].includes(cmd)) {
+      if (cmd === 'quad') {
+        nodes.push('<mspace width="1.1em"/>');
+        continue;
+      }
+      if (cmd === 'qquad') {
+        nodes.push('<mspace width="2.2em"/>');
+        continue;
+      }
+      if (['max', 'min', 'log', 'ln', 'sin', 'cos', 'tan', 'exp', 'Re', 'Im', 'sup', 'inf', 'arg', 'det', 'dim'].includes(cmd)) {
         nodes.push(`<mi>${cmd}</mi>`);
         continue;
       }

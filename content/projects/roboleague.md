@@ -7,8 +7,8 @@ role_zh: 参赛队员
 role_en: Team Member
 title_zh: RoBoLeague 机器人足球联赛（Booster T1）
 title_en: RoBoLeague Robot Soccer League (Booster T1)
-summary_zh: 基于 Booster T1 人形机器人参加三轮 3v3 足球联赛，负责 ROS 2 现场节点保障与 Groot2 行为树配置梳理。
-summary_en: Three rounds of 3v3 humanoid robot soccer on Booster T1, handling ROS 2 field operations, node recovery, and Groot2 Behavior Tree configuration.
+summary_zh: 基于 Booster T1 双足人形机器人参加三轮 3v3 足球联赛，在官方 Demo 基础上迭代“1 守门员 + 2 前锋”多机策略与丢球自主转身寻球行为树逻辑。
+summary_en: Three rounds of 3v3 humanoid robot soccer on Booster T1, extending the official demo with 1-Goalkeeper + 2-Striker team roles and autonomous turn-to-search Behavior Tree logic.
 photo_folder: projects/roboleague
 has_video: true
 ---
@@ -20,7 +20,7 @@ has_video: true
 ![Booster T1 的 Brain PC 与 Locomotion PC 分工架构](../../images/roboleague/booster-dual-pc-brain.svg)
 
 - **Locomotion PC（小脑）**：运行官方预训练好的强化学习步态控制策略，负责全身关节平衡与迈步执行。
-- **Brain PC（大脑）**：这是我们在备赛过程中主要阅读、配置和调试的部分——相机与视觉检测节点识别出球和球门位置后，通过 **ROS 2（DDS Topics）** 传给 `Brain node`（由 Groot2 行为树组织“找球 → 逼近球门 → 射门”的决策逻辑，配合 `launch` 与 `config` 文件配置机器人编号、场上角色、裁判机 IP 以及相机标定参数），再向底层发出运动控制指令。
+- **Brain PC（大脑）**：这是我们在备赛过程中主要阅读、修改和调试的部分——相机与视觉检测节点识别出球和球门位置后，通过 **ROS 2（DDS Topics）** 传给 `Brain node`。我们在官方 Demo 代码基础上结合 **Groot2** 修改了行为树（Behavior Tree）决策逻辑，更新了场上 3 台人形机器人的分工策略（**1 名守门员 + 2 名前锋**），**加入了当足球离开视野后自主转身搜索找球的机制**，并配合棋盘格完成各机相机外参标定与追球参数整定，再向底层发出运动控制指令。
 
 ## 2. 从赛前培训到正式比赛
 
@@ -50,7 +50,7 @@ In the RoBoLeague 3v3 humanoid soccer league, our Booster T1 robot runs on two o
 ![Brain PC and Locomotion PC architecture on Booster T1](../../images/roboleague/booster-dual-pc-brain.svg)
 
 - **Locomotion PC**: Runs pre-trained reinforcement learning gait policies for whole-body balance and stepping.
-- **Brain PC**: Where our team focused during preparation—vision nodes detect the ball and goalposts and publish over **ROS 2 (DDS Topics)** to the `Brain node` (using Groot2 Behavior Trees to coordinate the *Find Ball → Approach Goal → Kick* loop alongside `launch` and `config` files for robot IDs, player roles, referee IPs, and camera calibration), sending high-level motion commands to the locomotion controller.
+- **Brain PC**: Where our team focused during preparation—vision nodes detect the ball and goalposts and publish over **ROS 2 (DDS Topics)** to the `Brain node`. Building on the official demo codebase, we modified the Behavior Tree logic in **Groot2** to coordinate a **1 Goalkeeper + 2 Strikers** team strategy, **added autonomous turn-to-search recovery when the ball leaves the camera's field of view**, completed checkerboard camera calibration, and tuned ball-chasing parameters before sending motion commands to the locomotion controller.
 
 ## 2. From Pre-Match Training to the Match
 
