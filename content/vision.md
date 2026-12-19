@@ -5,12 +5,6 @@ subtitle_zh: 关于我想做的事、想成为的人，以及为什么出发。
 subtitle_en: Notes on what I hope to build, who I hope to become, and why I started.
 updated: 2026-12
 ---
-<!--
-  写作小贴士（这段注释不会显示在网页上）：
-  1. 在下方 <!-- lang:zh --> 后面直接用普通文字或 Markdown 自由书写即可；
-  2. 如果暂时只想先写中文、还没空翻译英文，可以把 <!-- lang:en --> 后面的内容也先贴成中文，或者以后再补英文；
-  3. 修改上面的 subtitle_zh，首页「我的理想」跳转卡片上的简介也会自动同步更新！
--->
 
 <!-- lang:zh -->
 
