@@ -1066,11 +1066,12 @@ export function buildSite() {
       <div>
         <h1 style="margin-top:0;">${bi('黄旨鹏 (Zhipeng Huang)', 'Zhipeng Huang (黄旨鹏)')}</h1>
         <p class="article-summary">${bi(
-          '北京科技大学 · 自动化专业 本科（2023.09 – 至今）',
-          'B.Eng. Candidate in Automation · University of Science and Technology Beijing (2023.09 – Present)'
+          '北京科技大学 · 自动化专业 本科（2023.09 – 至今）<br><span style="font-size:0.95rem;color:var(--ink-secondary);">研究兴趣：具身智能（Embodied AI）、机器人三维视觉感知、自主导航与运动控制</span>',
+          'B.Eng. Candidate in Automation · University of Science and Technology Beijing (2023.09 – Present)<br><span style="font-size:0.95rem;color:var(--ink-secondary);">Research Interests: Embodied AI, 3D Robot Perception, Autonomous Navigation &amp; Motion Control</span>'
         )}</p>
         <div class="article-meta-bar">
           <span>✉️ <a href="mailto:w1262595962@gmail.com">w1262595962@gmail.com</a></span>
+          <span>🌐 <a href="https://chipeng0412.github.io" target="_blank" rel="noopener">chipeng0412.github.io</a></span>
           <span>💻 <a href="https://github.com/chipeng0412" target="_blank" rel="noopener">github.com/chipeng0412</a></span>
         </div>
       </div>
@@ -1079,6 +1080,11 @@ export function buildSite() {
     <section class="section-block" style="margin-top:1.5rem;">
       <h2>${bi('教育背景与访学经历', 'Education & Visiting Program')}</h2>
       <div class="timeline-list">${renderExpList(profile.education)}</div>
+    </section>
+
+    <section class="section-block">
+      <h2>${bi('机器人与控制项目经历', 'Robotics & Control Engineering Experience')}</h2>
+      <div class="timeline-list">${renderExpList(profile.projects)}</div>
     </section>
 
     <section class="section-block">
@@ -1101,11 +1107,6 @@ export function buildSite() {
     <section class="section-block">
       <h2>${bi('学术论文与科研经历', 'Research & Publication')}</h2>
       <div class="timeline-list">${renderExpList(profile.research)}</div>
-    </section>
-
-    <section class="section-block">
-      <h2>${bi('机器人与控制项目经历', 'Robotics & Control Engineering Experience')}</h2>
-      <div class="timeline-list">${renderExpList(profile.projects)}</div>
     </section>
 
     <section class="section-block">
