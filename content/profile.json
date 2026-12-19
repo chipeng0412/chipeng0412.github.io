@@ -127,14 +127,14 @@
       "role_zh": "参赛队员",
       "role_en": "Team Member",
       "bullets_zh": [
-        "历时半年参加三轮 3v3 自主人形机器人足球联赛，梳理 Booster T1 内部 Brain PC（高层视觉感知与行为决策）与 Locomotion PC（底层预训练强化学习步态控制策略）基于 ROS 2（DDS Topics）的双机协同架构。",
-        "使用 Groot2 梳理并调试行为树（Behavior Tree）追球与攻防决策逻辑、ROS 2 launch/config 参数调用链，配合棋盘格完成相机外参标定及场上角色配置。",
-        "负责赛前实机部署与场边 Linux / SSH / ROS 2 实时监控；针对赛场激烈身体对抗碰撞（分布外干扰）引发的视觉节点或整机掉线，完成快速故障定位、节点恢复与系统复检。"
+        "基于 Booster T1 双足人形平台参加三轮 3v3 自主足球联赛，梳理机载 Brain PC（视觉感知与行为决策）与 Locomotion PC（预训练强化学习步态控制策略）基于 ROS 2（DDS Topics）的双机协同架构。",
+        "在官方 Demo 代码基础上迭代多机比赛策略（1 名守门员 + 2 名前锋角色分工），结合 Groot2 修改行为树（Behavior Tree）决策逻辑，新增足球离开视野后的自主转身寻球机制。",
+        "完成多机相机棋盘格外参标定、追球控制参数整定与三轮联赛实机验证，实现赛场自主寻球、带球推进与攻防配合。"
       ],
       "bullets_en": [
-        "Competed across three rounds of the 3v3 autonomous humanoid robot soccer league over six months, mapping out Booster T1's ROS 2 (DDS Topics) Dual-PC architecture between the Brain PC (perception & decision-making) and Locomotion PC (pre-trained RL gait policies).",
-        "Used Groot2 to trace and tune Behavior Tree ball-chasing/decision logic and ROS 2 launch/config call chains, completing checkerboard camera calibration and player role configuration.",
-        "Handled pre-match deployment and sideline Linux / SSH / ROS 2 monitoring, rapidly diagnosing and recovering dropped vision nodes and offline states after physical match collisions."
+        "Competed in three rounds of the 3v3 autonomous humanoid soccer league on Booster T1, working across its ROS 2 (DDS Topics) Dual-PC architecture connecting the Brain PC (vision & decision-making) and Locomotion PC (pre-trained RL gait policies).",
+        "Extended the official demo codebase to update 3-robot team strategies (1 Goalkeeper + 2 Strikers), modifying Behavior Tree logic in Groot2 and implementing autonomous turn-to-search recovery when the ball leaves the camera field of view.",
+        "Completed multi-robot checkerboard camera extrinsic calibration, ball-chasing parameter tuning, and on-pitch validation across three tournament rounds."
       ]
     },
     {
