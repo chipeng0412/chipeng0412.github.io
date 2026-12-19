@@ -77,11 +77,11 @@
       "role_zh": "《电子与信息学报》（EI Compendex 收录）· 第三作者",
       "role_en": "Journal of Electronics & Information Technology (EI Compendex) · Third Author",
       "bullets_zh": [
-        "在刘向南副教授指导下，围绕民用航空非地面网络（NTN）与空天地一体化通信开展文献调研与系统架构梳理，重点分析接入与移动性管理、资源管控及安全关键业务保障；目前继续在课题组开展无人机（UAV）约束下的通感一体化（ISAC）与信道知识地图（CKM）研究。",
+        "在刘向南副教授指导下，围绕民用航空非地面网络（NTN）与空天地一体化通信开展文献调研与系统架构梳理，重点分析接入与移动性管理、资源管控及安全关键业务保障；目前继续面向无人机（UAV）场景开展通感一体化（ISAC）切换策略及基于信道知识地图（CKM）的安全距离与通信约束研究。",
         "综述论文以第三作者录用于《电子与信息学报》（EI Compendex 收录），已网络首发。"
       ],
       "bullets_en": [
-        "Under Prof. Xiangnan Liu, conducted literature survey and architecture analysis on civil aviation Non-Terrestrial Networks (NTN), mobility management, resource control, and safety-critical assurance; currently investigating UAV-constrained Integrated Sensing and Communication (ISAC) and Channel Knowledge Maps (CKM).",
+        "Under Prof. Xiangnan Liu, conducted literature survey and architecture analysis on civil aviation Non-Terrestrial Networks (NTN), mobility management, resource control, and safety-critical assurance; currently studying UAV-oriented ISAC handover strategies and CKM-based safety-distance & communication constraints.",
         "Accepted as third author in Journal of Electronics & Information Technology (EI Compendex, published Online First)."
       ],
       "link_url": "https://doi.org/10.11999/JEIT260348",
