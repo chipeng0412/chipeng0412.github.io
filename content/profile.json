@@ -149,12 +149,12 @@
       "role_zh": "个人课程与自学练习项目",
       "role_en": "Individual Practice Project",
       "bullets_zh": [
-        "独立搭建简化仿真模型，包括旋翼推力、平动与转动动力学、电机混控及机体坐标系到世界坐标系的变换。",
-        "使用 PD 控制与状态积分使无人机从地面起飞至 1 m 目标高度并稳定悬停，编写 MATLAB 三维运动动画与轨迹可视化程序；模型采用简化参数，重点验证闭环控制流程。"
+        "独立搭建四旋翼推力分配、平动与转动动力学及机体坐标系到世界坐标系的变换仿真模型。",
+        "设计面向三维位置导航的 PD 闭环控制律，实现目标位置跟踪与稳定控制，并通过 MATLAB 三维姿态动画分析系统动态响应。"
       ],
       "bullets_en": [
-        "Independently built a simplified simulation model covering rotor thrust, translational and rotational dynamics, motor mixing, and body-to-world coordinate transformations.",
-        "Used PD control and state integration to fly the quadrotor from the ground to a 1 m hover target and wrote 3D MATLAB animation/trajectory plots, using simplified parameters to verify the closed-loop workflow."
+        "Independently built a quadrotor simulation model covering thrust allocation, translational/rotational dynamics, and body-to-world frame transformations.",
+        "Designed a PD closed-loop controller for 3D position navigation and stabilization, analyzing dynamic responses via 3D MATLAB attitude animations."
       ]
     }
   ],
