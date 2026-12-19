@@ -12,6 +12,9 @@ title_en: Quadrotor Closed-Loop Dynamics & Control Simulation
 summary_zh: 在 MATLAB / Simulink 中从坐标系旋转矩阵、旋翼推力与反力矩、平动与转动动力学出发，搭建位置与姿态闭环控制系统并编写三维运动动画。
 summary_en: Quadrotor kinematics/dynamics modeling (rotation matrices, rotor thrust/torque allocation, translational & rotational equations) and PD closed-loop simulation in MATLAB/Simulink.
 photo_folder: projects/quadrotor
+link_url: https://github.com/chipeng0412/PD_Control_UAV
+link_label_zh: 查看 MATLAB / Simulink 仿真源码 (GitHub: PD_Control_UAV)
+link_label_en: View MATLAB / Simulink Source Code (GitHub: PD_Control_UAV)
 ---
 <!-- lang:zh -->
 ![MATLAB 四旋翼三维闭环仿真动画](../../images/quadrotor/drone_animation.mp4?v=2)
