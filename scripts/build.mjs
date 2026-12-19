@@ -312,14 +312,18 @@ function renderFavBookCard(b) {
 }
 
 function renderFavCourseCard(c, rootPrefix) {
+  const targetRel = c.internal_href || (c.internal_slug ? `courses/${c.internal_slug}/index.html` : null);
   return `<div class="fav-card fav-course">
     <div><span class="pill blue">${bi(c.tag_zh, c.tag_en)}</span></div>
     <h3>${bi(c.title_zh, c.title_en)}</h3>
     <div class="fav-author">${bi(c.author_zh, c.author_en)}</div>
     <p class="fav-note">${bi(c.note_zh, c.note_en)}</p>
     ${
-      c.internal_slug
-        ? `<div style="margin-top:0.75rem;font-size:0.85rem;font-weight:650;"><a href="${rootPrefix}courses/${c.internal_slug}/index.html">${bi('查看我的学习记录 →', 'Read My Study Log →')}</a></div>`
+      targetRel
+        ? `<div style="margin-top:0.75rem;font-size:0.85rem;font-weight:650;"><a href="${rootPrefix}${targetRel}">${bi(
+            c.link_label_zh || '查看我的学习记录 →',
+            c.link_label_en || 'Read My Study Log →'
+          )}</a></div>`
         : ''
     }
   </div>`;
@@ -716,6 +720,14 @@ export function buildSite() {
   );
 
   for (const course of courses) {
+    if (course.meta.note_url) {
+      const redirTarget = `../../${course.meta.note_url}`;
+      writePage(
+        `courses/${course.slug}/index.html`,
+        `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${redirTarget}"><script>window.location.replace(${JSON.stringify(redirTarget)});</script><title>Redirecting…</title></head><body><a href="${redirTarget}">Redirecting…</a></body></html>`
+      );
+      continue;
+    }
     const detailHtml = `<main class="reading-container">
       <a class="back-crumb" href="../index.html">${bi('← 返回课程档案书架', '← Back to Course Shelf')}</a>
       <article>

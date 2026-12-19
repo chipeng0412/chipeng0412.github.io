@@ -48,11 +48,11 @@
       "role_en": "Undergraduate Student",
       "bullets_zh": [
         "加权平均分：80.7/100；GPA：3.16/4.0；英语：CET-4（通过），CET-6（453）",
-        "相关课程（成绩）：传感器原理（95）、<a class=\"cv-inline-link\" href=\"../courses/control-theory-and-cacsd/index.html\">控制系统计算机辅助设计（95）</a>、并行计算导论（94）、图像处理（87）、嵌入式控制系统（86）"
+        "相关课程（成绩）：传感器原理（95）、<a class=\"cv-inline-link\" href=\"../projects/quadrotor/index.html\">控制系统计算机辅助设计（95）</a>、并行计算导论（94）、图像处理（87）、嵌入式控制系统（86）"
       ],
       "bullets_en": [
         "Weighted Average: 80.7/100; GPA: 3.16/4.0; English: CET-4 (Passed), CET-6 (453)",
-        "Selected Courses (Scores): Principles of Sensors (95), <a class=\"cv-inline-link\" href=\"../courses/control-theory-and-cacsd/index.html\">Computer-Aided Design of Control Systems (95)</a>, Intro to Parallel Computing (94), Image Processing (87), Embedded Control Systems (86)"
+        "Selected Courses (Scores): Principles of Sensors (95), <a class=\"cv-inline-link\" href=\"../projects/quadrotor/index.html\">Computer-Aided Design of Control Systems (95)</a>, Intro to Parallel Computing (94), Image Processing (87), Embedded Control Systems (86)"
       ]
     },
     {
@@ -318,7 +318,9 @@
         "tag_en": "USTB Coursework",
         "note_zh": "把自动控制与现代控制里的数学模型放到 MATLAB / Simulink 中动手搭建仿真，直观看到参数与结构变化对系统动态响应的影响。",
         "note_en": "Brings mathematical models from control theory to life in MATLAB / Simulink, making system dynamics and closed-loop responses tangible.",
-        "internal_slug": "control-theory-and-cacsd"
+        "internal_href": "projects/quadrotor/index.html",
+        "link_label_zh": "查看四旋翼闭环控制仿真 →",
+        "link_label_en": "View Quadrotor Control Simulation →"
       },
       {
         "title_zh": "UC Berkeley CS 61A — 计算机程序的构造和解释",
@@ -340,7 +342,9 @@
         "tag_en": "Developer Tooling",
         "note_zh": "系统讲解命令行环境、Shell 脚本、Git 版本控制与 SSH 等日常开发工具的实用课程。",
         "note_en": "A practical course introducing everyday developer tools including the command line, shell scripting, Git, and SSH.",
-        "internal_slug": "missing-semester"
+        "internal_href": "disciplines/what-is-git/index.html",
+        "link_label_zh": "阅读相关笔记：《Git 是什么？》 →",
+        "link_label_en": "Read Note: What Is Git? →"
       }
     ]
   }

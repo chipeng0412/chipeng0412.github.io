@@ -11,6 +11,9 @@ badge_en: USTB Course
 title_zh: 自动控制原理 · 现代控制理论 · 控制系统计算机辅助设计
 title_en: Classical Control, Modern Control & Computer-Aided Control System Design
 has_notes: true
+note_url: projects/quadrotor/index.html
+note_label_zh: 查看四旋翼闭环控制仿真 →
+note_label_en: View Quadrotor Control Simulation →
 summary_zh: 整理经典控制频域分析、现代控制状态空间方程，以及基于 MATLAB/Simulink 的简化四旋翼闭环仿真练习。
 summary_en: Notes on classical frequency-domain control, continuous/discrete state-space models, and a simplified MATLAB/Simulink quadrotor simulation exercise.
 topics_zh: [传递函数与根轨迹, 连续与离散状态空间, 李雅普诺夫稳定, MATLAB/Simulink 仿真]
