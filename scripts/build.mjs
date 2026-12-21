@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter, splitBilingualBody, renderMarkdown } from './markdown.mjs';
-import { HERO_SVG, THUMB_SVGS } from '../src/illustrations.mjs';
+import { THUMB_SVGS } from '../src/illustrations.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -427,14 +427,8 @@ export function buildSite() {
           <a class="btn btn-outline" href="cv/index.html">${bi('学术简历 (CV)', 'Academic CV')}</a>
         </div>
       </div>
-      <div class="hero-diagram-card">
-        ${HERO_SVG}
-        <div class="hero-diagram-caption">
-          ${bi(
-            '目前主要接触与学习的三个方向：控制基础、机器人实践与空天地通信网络',
-            'Three areas I have been studying and practicing: Control, Robotics, and Air-Ground Networks'
-          )}
-        </div>
+      <div class="hero-mosaic-wrap">
+        ${renderWorksMosaic('')}
       </div>
     </section>
 
